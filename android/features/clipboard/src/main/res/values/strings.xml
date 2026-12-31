@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="clipboard_history_expand">Show full text</string>
+    <string name="clipboard_history_collapse">Collapse text</string>
+    <string name="clipboard_history_title">Clipboard history</string>
+    <string name="clipboard_history_empty">Nothing copied yet</string>
+    <string name="clipboard_history_recently">Recently</string>
+    <string name="clipboard_history_copy">Copy to clipboard</string>
+    <string name="clipboard_history_image_preview">Copied image preview</string>
+    <string name="clipboard_history_image">Image</string>
+    <string name="clipboard_history_search">Search…</string>
+    <string name="clipboard_history_clear_search">Clear search</string>
+    <string name="clipboard_history_no_matches">No matches</string>
+    <string name="clipboard_history_clear">Clear history</string>
+    <string name="clipboard_history_pin">Pin entry</string>
+    <string name="clipboard_history_unpin">Unpin entry</string>
+
+    <string name="clipboard_history_empty_detail">Copy something on either device</string>
+    <string name="clipboard_history_no_matches_detail">Try a different search</string>
+    <string name="clipboard_page_title">Clipboard</string>
+    <string name="clipboard_page_clear">Clear</string>
+    <string name="clipboard_page_detail">Tap an entry to copy it. Pinned entries stay when you clear history.</string>
+    <string name="clipboard_page_search">Search clipboard</string>
+    <string name="clipboard_history_pinned">Pinned</string>
+    <string name="clipboard_history_recent">Recent</string>
+    <string name="clipboard_history_text">Text</string>
+    <string name="clipboard_history_from_phone">from this Android</string>
+    <string name="clipboard_history_from_mac">from computer</string>
+    <string name="clipboard_page_empty">Copied content will appear here</string>
+    <string name="clipboard_history_link">Link</string>
+    <string name="clipboard_history_code">Code</string>
+    <string name="clipboard_history_verification_code">Verification code</string>
+    <string name="clipboard_history_email">Email</string>
+    <string name="clipboard_history_from_device">From %1$s</string>
+</resources>

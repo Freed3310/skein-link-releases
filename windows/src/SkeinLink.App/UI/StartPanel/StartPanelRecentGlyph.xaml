@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="SkeinLink.App.UI.StartPanel.StartPanelRecentGlyph"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:SkeinLink.App.UI.Controls"
+    Width="34"
+    Height="34"
+    IsHitTestVisible="False">
+    <Grid>
+        <Border x:Name="ClipboardBadge" CornerRadius="7" Visibility="Collapsed">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#2563EB" Offset="0" />
+                    <GradientStop Color="#4F46E5" Offset="1" />
+                </LinearGradientBrush>
+            </Border.Background>
+            <controls:SkeinIcon IconName="clipboard" Width="17" Height="17" StrokeBrush="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+
+        <Grid x:Name="PreviewHost" />
+    </Grid>
+</UserControl>

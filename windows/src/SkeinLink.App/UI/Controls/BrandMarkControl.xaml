@@ -1,0 +1,24 @@
+<UserControl
+    x:Class="SkeinLink.App.UI.Controls.BrandMarkControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Width="28"
+    Height="28">
+    <Viewbox Stretch="Uniform">
+        <Canvas Width="1024" Height="1024">
+            <Path
+                Data="M50.7998 674.591C50.7998 674.591 185.878 976.891 382.227 903.261C613.791 816.424 311.665 121.656 168.8 257.737C23.8095 395.843 728.065 841.842 906.141 593.544C1049.79 393.245 822.199 58.0527 822.199 58.0527"
+                StrokeThickness="61"
+                StrokeStartLineCap="Round"
+                StrokeEndLineCap="Round"
+                StrokeLineJoin="Round">
+                <Path.Stroke>
+                    <LinearGradientBrush MappingMode="Absolute" StartPoint="201.846,871.597" EndPoint="982.254,212.544">
+                        <GradientStop Color="#5EEAD4" Offset="0.0672965" />
+                        <GradientStop Color="#818CF8" Offset="0.620195" />
+                    </LinearGradientBrush>
+                </Path.Stroke>
+            </Path>
+        </Canvas>
+    </Viewbox>
+</UserControl>

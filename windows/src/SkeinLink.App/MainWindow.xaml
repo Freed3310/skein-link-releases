@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="SkeinLink.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:SkeinLink.App.UI.Controls"
+    xmlns:views="using:SkeinLink.App.UI.Views"
+    Title="Skein Link">
+    <Grid x:Name="RootGrid" KeyDown="RootGrid_KeyDown">
+
+        <Border x:Name="GlowStartLayer" IsHitTestVisible="False" />
+        <Border x:Name="GlowEndLayer" IsHitTestVisible="False" />
+
+        <Grid x:Name="ShellGrid">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="32" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Border x:Name="TitleDragRegion" Background="Transparent" />
+                <Button x:Name="MinimizeButton" Grid.Column="1" Visibility="Collapsed"
+                        Width="46" Height="32" Margin="0,0,46,0" Padding="0"
+                        AutomationProperties.AutomationId="Minimize" Click="MinimizeButton_Click"
+                        HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <ContentPresenter Content="{TemplateBinding Content}" />
+                        </ControlTemplate>
+                    </Button.Template>
+                    <Grid x:Name="MinimizeSurface" Width="46" Height="32" Background="Transparent">
+                        <Rectangle x:Name="MinimizeHover" Fill="{Binding Foreground, ElementName=MinimizeButton}" Opacity="0" />
+                        <Rectangle Width="10" Height="1" Fill="{Binding Foreground, ElementName=MinimizeButton}" />
+                    </Grid>
+                </Button>
+            </Grid>
+
+
+            <Grid x:Name="HeaderBar" Grid.Row="1" MinHeight="48" Padding="22,6,22,4" Background="Transparent">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                    <controls:BrandMarkControl Width="28" Height="28" />
+                    <TextBlock x:Name="HeaderTitle" Text="Skein Link" FontSize="14.5" FontWeight="SemiBold" VerticalAlignment="Center" />
+                </StackPanel>
+                <Button
+                    x:Name="HeaderSettingsButton"
+                    Grid.Column="1"
+                    Style="{StaticResource MacSurfaceButtonStyle}"
+                    Click="HeaderSettingsButton_Click"
+                    Width="36"
+                    Height="36"
+                    CornerRadius="10"
+                    VerticalAlignment="Center"
+                    Visibility="Collapsed">
+                    <controls:SkeinIcon x:Name="HeaderSettingsIcon" IconName="gear" Width="20" Height="20" />
+                </Button>
+            </Grid>
+
+
+            <Grid Grid.Row="2">
+                <views:PairingView x:Name="PairingViewControl" Visibility="Collapsed" />
+                <views:HomeView x:Name="HomeViewControl" Visibility="Collapsed" />
+                <views:ClipboardView x:Name="ClipboardViewControl" Visibility="Collapsed" />
+                <views:FilesView x:Name="FilesViewControl" Visibility="Collapsed" />
+                <views:PhotosView x:Name="PhotosViewControl" Visibility="Collapsed" />
+                <views:MoreView x:Name="MoreViewControl" Visibility="Collapsed" />
+                <views:PlaceholderTabView x:Name="PlaceholderControl" Visibility="Collapsed" />
+
+
+                <Border x:Name="BottomFade" Height="100" VerticalAlignment="Bottom" IsHitTestVisible="False" />
+
+
+                <StackPanel VerticalAlignment="Bottom" HorizontalAlignment="Center" Spacing="6">
+                    <Border
+                        x:Name="FocusIndicatorPill"
+                        CornerRadius="14"
+                        BorderThickness="1"
+                        Padding="12,5"
+                        HorizontalAlignment="Center"
+                        Visibility="Collapsed">
+                        <StackPanel Orientation="Horizontal" Spacing="7">
+                            <controls:SkeinIcon x:Name="FocusIndicatorIcon" IconName="moon" Width="12" Height="12" VerticalAlignment="Center" />
+                            <TextBlock x:Name="FocusIndicatorText" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+                    <controls:PillNavControl
+                        x:Name="NavControl"
+                        HorizontalAlignment="Center"
+                        Margin="0,4,0,12"
+                        Visibility="Collapsed" />
+                </StackPanel>
+
+
+                <Border
+                    x:Name="ToastOverlay"
+                    VerticalAlignment="Bottom"
+                    HorizontalAlignment="Stretch"
+                    Margin="20,0,20,76"
+                    Padding="14,11"
+                    CornerRadius="12"
+                    BorderThickness="1"
+                    IsHitTestVisible="False"
+                    Visibility="Collapsed">
+                    <StackPanel Orientation="Horizontal" Spacing="9">
+                        <controls:SkeinIcon x:Name="ToastIcon" IconName="check" Width="15" Height="15" VerticalAlignment="Center" />
+                        <TextBlock x:Name="ToastText" FontSize="11.5" TextWrapping="Wrap" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
+
+
+        <Grid x:Name="SheetOverlay" Margin="0,32,0,0" Visibility="Collapsed">
+            <Border x:Name="SheetScrim" Tapped="SheetScrim_Tapped" />
+            <Border
+                x:Name="SheetCard"
+                CornerRadius="19"
+                BorderThickness="1"
+                Margin="10,8,10,10"
+                MaxHeight="562"
+                VerticalAlignment="Bottom"
+                HorizontalAlignment="Stretch">
+                <Grid x:Name="SheetContent">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid Padding="18,18,18,13" ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="SheetTitleText" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <Button
+                            Grid.Column="1"
+                            Style="{StaticResource MacSurfaceButtonStyle}"
+                            Click="SheetClose_Click"
+                            Width="32"
+                            Height="32"
+                            CornerRadius="9">
+                            <controls:SkeinIcon x:Name="SheetCloseIcon" IconName="close" Width="13" Height="13" />
+                        </Button>
+                    </Grid>
+                    <ScrollViewer x:Name="SheetScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <Grid Padding="18,0,18,20">
+                            <views:SettingsView x:Name="SettingsViewControl" Visibility="Collapsed" />
+                            <StackPanel x:Name="SimpleSheetBody" Spacing="12" Visibility="Collapsed" />
+                        </Grid>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+
+
+        <Grid x:Name="UpdateDialogOverlay" Margin="0,32,0,0" Visibility="Collapsed">
+            <Border x:Name="UpdateDialogScrim" Tapped="UpdateDialogScrim_Tapped" />
+            <Border
+                x:Name="UpdateDialogCard"
+                CornerRadius="22"
+                BorderThickness="1"
+                Padding="22"
+                MaxWidth="350"
+                Margin="24"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Center">
+                <StackPanel Spacing="10" HorizontalAlignment="Stretch">
+                    <controls:SkeinIcon x:Name="UpdateDialogIcon" IconName="download" Width="28" Height="28" HorizontalAlignment="Center" />
+                    <TextBlock x:Name="UpdateDialogTitle" FontSize="18" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" />
+                    <TextBlock x:Name="UpdateDialogMessage" FontSize="13" TextAlignment="Center" TextWrapping="Wrap" />
+                    <StackPanel Spacing="8" Margin="0,6,0,0">
+                        <Button
+                            x:Name="UpdateDialogPrimaryBtn"
+                            Style="{StaticResource MacPrimaryButtonStyle}"
+                            CornerRadius="12"
+                            MinHeight="40"
+                            HorizontalAlignment="Stretch"
+                            Click="UpdateDialogPrimary_Click">
+                            <TextBlock x:Name="UpdateDialogPrimaryText" FontSize="13" FontWeight="SemiBold" />
+                        </Button>
+                        <Button
+                            x:Name="UpdateDialogSecondaryBtn"
+                            Style="{StaticResource MacSurfaceButtonStyle}"
+                            CornerRadius="12"
+                            MinHeight="40"
+                            HorizontalAlignment="Stretch"
+                            Visibility="Collapsed"
+                            Click="UpdateDialogSecondary_Click">
+                            <TextBlock x:Name="UpdateDialogSecondaryText" FontSize="13" FontWeight="Medium" />
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

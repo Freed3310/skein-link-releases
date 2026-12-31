@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files_title">Send file</string>
+    <string name="files_back">Back</string>
+    <string name="files_sending_to">Sending to %1$s · %2$s</string>
+    <string name="files_lan_required">Choose files now – they will be sent when a data connection is available</string>
+    <string name="files_waiting_connection">Waiting for connection</string>
+    <string name="files_preparing">Saving a local copy…</string>
+    <string name="files_queue_storage">Local copies in queue: %1$s</string>
+    <string name="files_none_selected">No file selected yet</string>
+    <string name="files_choose">Choose file</string>
+    <string name="files_share_hint">Or share files to Skein Link from any app</string>
+    <string name="files_recent">Recent</string>
+    <string name="files_empty_recent">No transfers yet</string>
+    <string name="files_sent">Sent to %1$s · %2$s</string>
+    <string name="files_received">Received from %1$s · %2$s</string>
+    <string name="files_cancelled">Transfer cancelled</string>
+    <string name="files_failed">Failed · %1$s</string>
+    <string name="files_failure_unreachable">%1$s is not answering – check it is on the same network with Skein Link running. If that does not help, pair the devices again</string>
+    <string name="files_failure_rejected">%1$s turned Android away – pair the devices again</string>
+    <string name="files_failure_interrupted">Connection dropped mid-transfer</string>
+    <string name="files_failure_server">%1$s could not accept the file</string>
+    <string name="files_failure_local">Could not read the file on this Android</string>
+    <string name="files_failure_unknown">Transfer failed</string>
+    <string name="files_notification_channel">File transfers</string>
+    <string name="files_notification_title">Skein Link</string>
+    <string name="files_notification_sending">Sending file</string>
+    <string name="files_notification_receiving">Receiving file</string>
+    <string name="files_notification_sent">Sent file %1$s</string>
+    <string name="files_notification_received">Received file %1$s</string>
+    <string name="files_open">Open</string>
+    <string name="files_open_with">Open with</string>
+    <string name="files_open_received_title">File received</string>
+    <string name="files_open_received_message">%1$s is ready. Choose an app to open it.</string>
+    <string name="files_later">Later</string>
+    <string name="files_notification_queued">Waiting in queue</string>
+    <string name="files_notification_paused">Paused</string>
+    <string name="files_notification_progress">%1$d%% transferred</string>
+    <string name="files_pause">Pause</string>
+    <string name="files_resume">Resume</string>
+    <string name="files_cancel">Cancel</string>
+    <string name="files_empty_recent_detail">Files you send or receive appear here</string>
+    <string name="files_status_sent">Sent</string>
+    <string name="files_status_received">Received</string>
+</resources>

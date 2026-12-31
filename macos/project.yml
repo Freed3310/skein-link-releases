@@ -1,0 +1,185 @@
+name: SkeinLinkMac
+options:
+  bundleIdPrefix: com.skeinlink
+  deploymentTarget:
+    macOS: "13.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5"
+    # Для локальной сборки сертификат не нужен.
+    SKEIN_SIGN_IDENTITY: "-"
+    SKEIN_TEAM: ""
+    DEVELOPMENT_TEAM: "$(SKEIN_TEAM)"
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+  configs:
+    Release:
+      DEPLOYMENT_POSTPROCESSING: true
+
+packages:
+  PhoneNumberKit:
+    url: https://github.com/PhoneNumberKit/PhoneNumberKit
+    from: 5.0.0
+
+targets:
+  SkeinLinkMac:
+    type: application
+    platform: macOS
+    deploymentTarget: "13.0"
+    sources:
+      - path: Sources/SkeinLinkMac
+    dependencies:
+      - sdk: IOBluetooth.framework
+      - sdk: CoreWLAN.framework
+      - sdk: CoreLocation.framework
+      - sdk: EventKit.framework
+      - sdk: OpenDirectory.framework
+      - package: PhoneNumberKit
+      - target: SkeinLinkShareExtension
+    postBuildScripts:
+      - name: Bundle license texts
+        basedOnDependencyAnalysis: false
+        script: |
+          set -euo pipefail
+          root="$SRCROOT/.."
+          dest="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Licenses"
+          mkdir -p "$dest"
+          cp "$root/LICENSE" "$root/NOTICE" "$root/EXCEPTION.txt" "$root/licenses/common/"*.txt "$root/licenses/macos/"*.txt "$dest/"
+      - name: Build original SVG app icon
+        basedOnDependencyAnalysis: true
+        inputFiles:
+          - $(SRCROOT)/Sources/SkeinLinkMac/Resources/Brand/app-icon.svg
+          - $(SRCROOT)/scripts/build-skeinlink-icon.swift
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/AppIcon.icns
+        script: |
+          set -euo pipefail
+          iconset="$DERIVED_FILE_DIR/SkeinLink.iconset"
+          resources_dir="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH"
+          mkdir -p "$resources_dir"
+          /usr/bin/swift "$SRCROOT/scripts/build-skeinlink-icon.swift" "$SRCROOT/Sources/SkeinLinkMac/Resources/Brand/app-icon.svg" "$iconset"
+          /usr/bin/iconutil -c icns "$iconset" -o "$resources_dir/AppIcon.icns"
+      - name: Embed Android microphone driver
+        basedOnDependencyAnalysis: true
+        inputFiles:
+          - $(SRCROOT)/scripts/build-skeinlink-audio-driver.sh
+          - $(SRCROOT)/scripts/SkeinLinkAudioDriver.patch
+          - $(SRCROOT)/project.yml
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/SkeinLinkAndroidMicrophone.driver/Contents/MacOS/SkeinLinkAndroidMicrophone
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/SkeinLinkAndroidMicrophone.driver/Contents/Info.plist
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/SkeinLinkAndroidMicrophone.driver/Contents/Resources/en.lproj/Localizable.strings
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/SkeinLinkAndroidMicrophone.driver/Contents/_CodeSignature/CodeResources
+        script: |
+          set -euo pipefail
+          driver_path=$("$SRCROOT/scripts/build-skeinlink-audio-driver.sh" | tail -1)
+          resources_dir="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH"
+          mkdir -p "$resources_dir"
+          /usr/bin/ditto "$driver_path" "$resources_dir/SkeinLinkAndroidMicrophone.driver"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.skeinlink.mac
+        PRODUCT_NAME: SkeinLinkMac
+        MARKETING_VERSION: "0.2.0"
+        CURRENT_PROJECT_VERSION: "5"
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "$(SKEIN_SIGN_IDENTITY)"
+        ENABLE_HARDENED_RUNTIME: true
+        CODE_SIGN_ENTITLEMENTS: SkeinLinkMac.entitlements
+        GENERATE_INFOPLIST_FILE: false
+    info:
+      path: Sources/SkeinLinkMac/Info.plist
+      properties:
+        CFBundleDisplayName: "Skein Link"
+        CFBundleName: "Skein Link"
+        CFBundleIconFile: AppIcon.icns
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSApplicationCategoryType: public.app-category.utilities
+        LSMinimumSystemVersion: "13.0"
+        NSHumanReadableCopyright: ""
+        NSBonjourServices:
+          - _skeinlink._tcp
+        NSLocalNetworkUsageDescription: >-
+          Skein Link discovers your paired Android on the local network to sync the
+          clipboard, files, and notifications.
+        NSBluetoothAlwaysUsageDescription: >-
+          Skein Link uses Bluetooth to stay connected to your Android when it isn't on the
+          same Wi-Fi network.
+        NSLocationWhenInUseUsageDescription: >-
+          Skein Link reads the current Wi-Fi network name only when you choose Share Wi-Fi, so it
+          can create a QR code for your Android.
+        NSCalendarsUsageDescription: >-
+          Skein Link mirrors calendars from this Mac to your paired Android when you enable
+          calendar sync.
+        NSCalendarsFullAccessUsageDescription: >-
+          Skein Link reads calendars from this Mac to mirror them locally on your paired Android
+          when you enable calendar sync.
+        NSRemindersUsageDescription: >-
+          Skein Link mirrors reminders from this Mac to your paired Android when you enable
+          reminder sync.
+        NSRemindersFullAccessUsageDescription: >-
+          Skein Link reads reminders from this Mac to mirror them locally on your paired Android
+          when you enable reminder sync.
+        NSPhotoLibraryAddUsageDescription: >-
+          Skein Link adds photos and videos received from your paired Android to the System
+          Photo Library when you select Photos as the import destination.
+
+  SkeinLinkShareExtension:
+    type: app-extension
+    platform: macOS
+    deploymentTarget: "13.0"
+    sources:
+      - path: Sources/SkeinLinkShareExtension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.skeinlink.mac.ShareExtension
+        PRODUCT_NAME: SkeinLinkShareExtension
+        MARKETING_VERSION: "0.2.0"
+        CURRENT_PROJECT_VERSION: "5"
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "$(SKEIN_SIGN_IDENTITY)"
+        ENABLE_HARDENED_RUNTIME: true
+        GENERATE_INFOPLIST_FILE: false
+        SKIP_INSTALL: true
+    info:
+      path: Sources/SkeinLinkShareExtension/Info.plist
+      properties:
+        CFBundleDisplayName: "Skein Link"
+        CFBundleName: "Skein Link"
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: "$(PRODUCT_MODULE_NAME).ShareViewController"
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsFileWithMaxCount: 100
+              NSExtensionActivationSupportsWebURLWithMaxCount: 1
+
+  SkeinLinkMacTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "13.0"
+    sources:
+      - path: Tests/SkeinLinkMacTests
+    dependencies:
+      - target: SkeinLinkMac
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: true
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "$(SKEIN_SIGN_IDENTITY)"
+
+schemes:
+  SkeinLinkMac:
+    build:
+      targets:
+        SkeinLinkMac: all
+        SkeinLinkMacTests: [test]
+    test:
+      targets:
+        - SkeinLinkMacTests
+    run:
+      config: Debug

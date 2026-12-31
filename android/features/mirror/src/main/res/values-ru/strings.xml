@@ -1,0 +1,42 @@
+<resources>
+    <string name="mirror_quality_title">Качество трансляции</string>
+    <string name="mirror_quality_close">Понятно</string>
+    <string name="mirror_internet_quality_notice">Качество изображения зависит от интернет-соединения и подстраивается автоматически.</string>
+    <string name="mirror_remote_setup_title">Запуск с %1$s без подтверждения</string>
+    <string name="mirror_remote_setup_body">Для первоначальной настройки откройте «Для разработчиков» в настройках Android и включите «Отладку по USB» или «Отладку по Wi-Fi». Подключите Android к %1$s, разрешите подключение на Android и нажмите «Настроить запуск» на %1$s.
+
+После настройки отладку можно выключить. Для запуска трансляции с %1$s оставьте включённой службу Skein Link в специальных возможностях.</string>
+    <string name="mirror_title">Трансляция экрана</string>
+    <string name="mirror_preview_placeholder">Здесь появится предпросмотр</string>
+    <string name="mirror_idle_title">Готово к трансляции на %1$s</string>
+    <string name="mirror_connecting_title">Подключение к %1$s</string>
+    <string name="mirror_streaming_title">Трансляция на %1$s</string>
+    <string name="mirror_connected_lan">Подключено · %1$s</string>
+    <string name="mirror_connected_to">Подключено к %1$s · %2$s</string>
+    <string name="mirror_lan_required">Для трансляции нужен Wi-Fi или кабель</string>
+    <string name="mirror_broadcasting">Трансляция экрана</string>
+    <string name="mirror_start">Начать трансляцию</string>
+    <string name="mirror_stop">Остановить трансляцию</string>
+    <string name="mirror_back">Назад</string>
+    <string name="mirror_error">Не удалось запустить трансляцию: %1$s</string>
+    <string name="mirror_background_restricted">Android ограничивает фоновую работу Skein Link. Разрешите её в настройках приложения и повторите запуск.</string>
+    <string name="mirror_projection_service_unavailable">Android не разрешил запустить трансляцию. Откройте Skein Link на Android и попробуйте ещё раз.</string>
+    <string name="mirror_notification_channel">Трансляция экрана</string>
+    <string name="mirror_notification_title">Трансляция экрана активна</string>
+    <string name="mirror_notification_body">Трансляция на %1$s</string>
+    <string name="mirror_choose_source">Выберите, что хотите транслировать:</string>
+    <string name="mirror_source_android">Транслировать экран Android</string>
+    <string name="mirror_source_mac">Транслировать экран %1$s</string>
+    <string name="mirror_select_source">Выберите экран для начала трансляции</string>
+    <string name="mac_mirror_waiting_preview">Ожидание изображения с %1$s</string>
+    <string name="mirror_fullscreen">На весь экран</string>
+    <string name="mirror_screenshot">Сохранить снимок</string>
+    <string name="mirror_screenshot_saved">Снимок сохранён</string>
+    <string name="mirror_screenshot_failed">Не удалось сохранить снимок</string>
+    <string name="mirror_remote_control">Пульт</string>
+    <string name="mac_mirror_request">Запросить трансляцию с %1$s</string>
+    <string name="mac_mirror_request_pending">Ожидание запуска на %1$s</string>
+    <string name="mac_mirror_notification_channel">Трансляция экрана компьютера</string>
+    <string name="mac_mirror_notification_title">Просмотр экрана %1$s</string>
+    <string name="mac_mirror_notification_body">Получение трансляции экрана с %1$s</string>
+</resources>

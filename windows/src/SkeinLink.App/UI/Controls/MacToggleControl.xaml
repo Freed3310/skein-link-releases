@@ -1,0 +1,57 @@
+<UserControl
+    x:Class="SkeinLink.App.UI.Controls.MacToggleControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    IsTabStop="True"
+    UseSystemFocusVisuals="False"
+    GotFocus="Control_GotFocus"
+    LostFocus="Control_LostFocus"
+    KeyDown="Control_KeyDown">
+    <Grid
+        x:Name="HitSurface"
+        Width="45"
+        Height="32"
+        Background="Transparent"
+        CornerRadius="16"
+        PointerEntered="HitSurface_PointerEntered"
+        PointerExited="HitSurface_PointerExited"
+        PointerPressed="HitSurface_PointerPressed"
+        PointerReleased="HitSurface_PointerReleased"
+        PointerCaptureLost="HitSurface_PointerCaptureLost"
+        Tapped="HitSurface_Tapped">
+        <Grid
+            Width="33"
+            Height="20"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            IsHitTestVisible="False">
+            <Border
+                x:Name="TrackBorder"
+                Width="33"
+                Height="20"
+                CornerRadius="10" />
+            <Ellipse
+                x:Name="ThumbEllipse"
+                Width="14"
+                Height="14"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center">
+                <Ellipse.RenderTransform>
+                    <TranslateTransform x:Name="ThumbTranslate" X="3" />
+                </Ellipse.RenderTransform>
+            </Ellipse>
+        </Grid>
+
+        <Border
+            x:Name="HoverOverlay"
+            CornerRadius="16"
+            Opacity="0"
+            IsHitTestVisible="False" />
+        <Border
+            x:Name="FocusRing"
+            CornerRadius="16"
+            BorderThickness="2"
+            Opacity="0"
+            IsHitTestVisible="False" />
+    </Grid>
+</UserControl>

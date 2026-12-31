@@ -1,0 +1,12 @@
+style:
+  MagicNumber:
+    active: false
+
+complexity:
+  LongParameterList:
+    active: false
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ["Composable"]
+    excludes: ["**/src/test/**"]

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pairing_scan_back">Назад</string>
+    <string name="pairing_scan_title">Сканировать QR-код</string>
+    <string name="pairing_scan_instruction_title">Наведите камеру на QR-код</string>
+    <string name="pairing_scan_instruction_body">Откройте Skein Link на Mac или PC и покажите QR-код для связи</string>
+    <string name="pairing_camera_permission_rationale">Для сканирования QR-кода нужен доступ к камере</string>
+    <string name="pairing_camera_permission_grant">Разрешить доступ к камере</string>
+    <string name="pairing_scan_flash">Переключить фонарик</string>
+
+    <string name="pairing_connecting">Подключение к %1$s…</string>
+    <string name="pairing_cancel">Отмена</string>
+
+    <string name="pairing_failed_invalid_qr">Неверный QR-код</string>
+    <string name="pairing_failed_unsupported_version">На этом компьютере нужна более новая версия Skein Link</string>
+    <string name="pairing_failed_expired_qr">Срок действия QR-кода истёк – покажите новый на компьютере</string>
+    <string name="pairing_failed_fingerprint_mismatch">Отпечатки не совпадают – возможна попытка перехвата соединения</string>
+    <string name="pairing_failed_connection">Не удалось подключиться</string>
+    <string name="pairing_retry">Повторить</string>
+
+    <string name="pairing_confirm_body">Сравните этот код с тем, что показан на %1$s</string>
+    <string name="pairing_confirm_warning">Если коды не совпадают, кто-то может пытаться перехватить соединение – не подтверждайте</string>
+    <string name="pairing_confirm_match">Коды совпадают</string>
+    <string name="pairing_confirm_mismatch">Не совпадают</string>
+
+    <string name="pairing_success_title">Связано с %1$s</string>
+    <string name="pairing_success_body">Синхронизация буфера включена. Её можно отключить в настройках в любой момент.</string>
+    <string name="pairing_success_done">Продолжить</string>
+</resources>

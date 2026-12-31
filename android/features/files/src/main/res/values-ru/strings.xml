@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files_title">Отправить файл</string>
+    <string name="files_back">Назад</string>
+    <string name="files_sending_to">Отправка на %1$s · %2$s</string>
+    <string name="files_lan_required">Выберите файлы сейчас – они отправятся при появлении подключения для передачи данных</string>
+    <string name="files_waiting_connection">Ожидает подключения</string>
+    <string name="files_preparing">Сохраняем локальную копию…</string>
+    <string name="files_queue_storage">Локальные копии в очереди: %1$s</string>
+    <string name="files_none_selected">Файл пока не выбран</string>
+    <string name="files_choose">Выбрать файл</string>
+    <string name="files_share_hint">Или отправляйте файлы в Skein Link прямо из другого приложения</string>
+    <string name="files_recent">Недавние</string>
+    <string name="files_empty_recent">Передач пока нет</string>
+    <string name="files_sent">Отправлено на %1$s · %2$s</string>
+    <string name="files_received">Получено с %1$s · %2$s</string>
+    <string name="files_cancelled">Отправка отменена</string>
+    <string name="files_failed">Ошибка · %1$s</string>
+    <string name="files_failure_unreachable">%1$s не отвечает – проверьте, что он в той же сети и Skein Link запущен. Если не помогает, свяжите устройства заново</string>
+    <string name="files_failure_rejected">%1$s не принял Android – свяжите устройства заново</string>
+    <string name="files_failure_interrupted">Связь оборвалась посреди передачи</string>
+    <string name="files_failure_server">%1$s не смог принять файл</string>
+    <string name="files_failure_local">Не удалось прочитать файл на Android</string>
+    <string name="files_failure_unknown">Передача не удалась</string>
+    <string name="files_notification_channel">Передача файлов</string>
+    <string name="files_notification_title">Skein Link</string>
+    <string name="files_notification_sending">Отправляем файл</string>
+    <string name="files_notification_receiving">Получаем файл</string>
+    <string name="files_notification_sent">Отправлен файл %1$s</string>
+    <string name="files_notification_received">Получен файл %1$s</string>
+    <string name="files_open">Открыть</string>
+    <string name="files_open_with">Открыть с помощью</string>
+    <string name="files_open_received_title">Файл получен</string>
+    <string name="files_open_received_message">%1$s готов. Выберите приложение, чтобы открыть его.</string>
+    <string name="files_later">Позже</string>
+    <string name="files_notification_queued">В очереди</string>
+    <string name="files_notification_paused">Пауза</string>
+    <string name="files_notification_progress">Передано %1$d%%</string>
+    <string name="files_pause">Пауза</string>
+    <string name="files_resume">Продолжить</string>
+    <string name="files_cancel">Отменить</string>
+    <string name="files_empty_recent_detail">Здесь появятся файлы, которые вы отправите или получите</string>
+    <string name="files_status_sent">Отправлено</string>
+    <string name="files_status_received">Получено</string>
+</resources>

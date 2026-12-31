@@ -1,0 +1,66 @@
+<UserControl
+    x:Class="SkeinLink.App.UI.Views.FilesView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:SkeinLink.App.UI.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Hidden">
+        <StackPanel x:Name="ContentStack" Spacing="0" Padding="22,24,22,96">
+
+            <Grid Margin="0,0,0,14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PageTitle" FontSize="24" FontWeight="Bold" VerticalAlignment="Center" />
+                <Button
+                    x:Name="ComposeButton"
+                    Grid.Column="1"
+                    Style="{StaticResource MacSurfaceButtonStyle}"
+                    Click="ComposeButton_Click"
+                    Width="38"
+                    Height="38"
+                    CornerRadius="11"
+                    VerticalAlignment="Center">
+                    <controls:SkeinIcon x:Name="ComposeIcon" IconName="upload-box" Width="17" Height="17" />
+                </Button>
+            </Grid>
+
+
+            <Grid Margin="0,0,0,18" ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PageSubtitle" FontSize="11.5" TextWrapping="Wrap" VerticalAlignment="Center" />
+                <Button
+                    x:Name="ClearButton"
+                    Grid.Column="1"
+                    Style="{StaticResource MacClearButtonStyle}"
+                    Click="ClearButton_Click"
+                    Padding="10,4"
+                    MinHeight="30"
+                    CornerRadius="8"
+                    VerticalAlignment="Center">
+                    <TextBlock x:Name="ClearButtonText" FontSize="11.5" />
+                </Button>
+            </Grid>
+
+
+            <Border x:Name="ListCard" CornerRadius="16" BorderThickness="1">
+                <StackPanel x:Name="ListPanel" Spacing="0" />
+            </Border>
+
+
+            <StackPanel x:Name="EmptyStatePanel" Spacing="8" HorizontalAlignment="Center" Margin="0,28,0,0" Visibility="Collapsed">
+                <Border x:Name="EmptyIconBadge" Width="46" Height="46" CornerRadius="14" HorizontalAlignment="Center">
+                    <controls:SkeinIcon x:Name="EmptyIcon" IconName="folder" Width="22" Height="22" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <TextBlock x:Name="EmptyTitle" FontSize="13.5" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                <TextBlock x:Name="EmptyDetail" FontSize="11" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="320" />
+            </StackPanel>
+
+
+            <TextBlock x:Name="QueuedBytesText" FontSize="11" Margin="2,14,0,0" Visibility="Collapsed" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

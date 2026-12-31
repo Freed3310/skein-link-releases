@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mac_control_input_source">Input source</string>
+    <string name="mac_control_title">Control %1$s</string>
+    <string name="mac_control_trackpad_hint">Swipe to move the pointer · two fingers to scroll</string>
+    <string name="mac_control_trackpad">Trackpad</string>
+    <string name="mac_control_keyboard">Keyboard</string>
+    <string name="mac_control_keyboard_hint">Type on %1$s…</string>
+    <string name="mac_control_shortcuts">Shortcuts</string>
+    <string name="mac_control_gestures">%1$s gestures</string>
+    <string name="mac_control_mission_control">Mission Control</string>
+    <string name="mac_control_app_expose">App Exposé</string>
+    <string name="mac_control_previous_space">Previous desktop</string>
+    <string name="mac_control_next_space">Next desktop</string>
+    <string name="mac_control_show_desktop">Show desktop</string>
+    <string name="win_control_task_view">Task View</string>
+    <string name="win_control_switch_apps">Switch apps</string>
+    <string name="mac_control_accessibility_required">Allow Skein Link in System Settings → Privacy &amp; Security → Accessibility on your Mac.</string>
+    <string name="mac_control_checking_access">Checking Accessibility permission on %1$s…</string>
+    <string name="win_control_checking_access">Checking remote control on %1$s…</string>
+    <string name="win_control_disabled">Enable remote control in Skein Link settings on your %1$s.</string>
+    <string name="win_control_uc_active">Your %1$s mouse and keyboard are currently controlling Android.</string>
+    <string name="mac_control_retry_access">Check again</string>
+    <string name="accessibility_service_label">Skein Link</string>
+    <string name="accessibility_service_description">Lets your paired computer control Android while screen streaming is active. It also detects background copy confirmations for clipboard sync.</string>
+    <string name="clipboard_sync_tile_label">Sync clipboard</string>
+
+    <string name="accessibility_access_title">Accessibility</string>
+    <string name="accessibility_access_description">Allows remote gestures, text input and navigation from your paired %1$s while screen streaming is active.</string>
+    <string name="accessibility_access_optional_note">You can keep streaming without this access, but remote control from %1$s will be unavailable.</string>
+    <string name="accessibility_access_open_settings">Open settings</string>
+    <string name="accessibility_access_dismiss">Not now</string>
+    <string name="accessibility_alert_title">No accessibility access</string>
+    <string name="accessibility_alert_subtitle">Background clipboard sync and remote control from your %1$s are unavailable</string>
+    <string name="mac_control_left_button">Left</string>
+    <string name="mac_control_right_button">Right</string>
+    <string name="mac_control_keyboard_clear">Clear</string>
+    <string name="mac_control_back">Back</string>
+    <string name="mac_control_disconnected">Connect to your %1$s to use the controls.</string>
+    <string name="mac_control_pointer_hint">Move your finger to guide the pointer over the slide</string>
+    <string name="mac_control_system">Display and media</string>
+    <string name="mac_control_brightness_down">Brightness −</string>
+    <string name="mac_control_brightness_up">Brightness +</string>
+    <string name="mac_control_volume_down">Volume −</string>
+    <string name="mac_control_volume_up">Volume +</string>
+    <string name="mac_control_previous_track">Previous</string>
+    <string name="mac_control_play_pause">Play / pause</string>
+    <string name="mac_control_next_track">Next</string>
+    <string name="mac_control_lock">Lock %1$s</string>
+    <string name="mac_control_unlock">Unlock %1$s</string>
+    <string name="mac_control_presentation">Presentation</string>
+    <string name="mac_control_presentation_mode">Presentation mode</string>
+    <string name="mac_control_previous_slide">Previous slide</string>
+    <string name="mac_control_next_slide">Next slide</string>
+    <string name="mac_control_pointer">Pointer</string>
+    <string name="mac_control_unlock_disabled">Enable Mac Unlock in Skein Link settings on your Mac first.</string>
+    <string name="mac_control_unlock_password_missing">Save the Mac login password in Skein Link settings on your Mac first.</string>
+    <string name="mac_control_system_event_failed">%1$s could not perform the system command.</string>
+    <string name="mac_control_motion_title">Android motion</string>
+    <string name="mac_control_motion_hint">Point the top edge toward your %1$s, like a remote. Turn left, right, up and down.
+To reposition your grip, turn Pointer off and on again.</string>
+    <string name="mac_control_motion_unavailable">Motion sensor unavailable. Use the trackpad.</string>
+    <string name="mac_control_motion_sensitivity">Sensitivity</string>
+</resources>

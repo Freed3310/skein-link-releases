@@ -1,0 +1,10 @@
+VB-CABLE Driver Pack 46 is optional donationware by VB-Audio.
+Contributions are welcome at https://www.vb-cable.com/.
+Professional use may require purchase. See https://vb-audio.com/Services/licensing.htm
+The vendor's package retains its own terms.
+
+Visual C++ v14 x64 is a separate prerequisite supplied by Microsoft.
+https://aka.ms/vc14/vc_redist.x64.exe
+The Microsoft Edge WebView2 Runtime has its own license terms.
+https://developer.microsoft.com/microsoft-edge/webview2/
+The WebView2 SDK license does not apply to the separate runtime.

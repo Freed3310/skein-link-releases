@@ -1,0 +1,161 @@
+diff -ruN --exclude=.git a/NullAudio-Info.plist b/NullAudio-Info.plist
+--- a/NullAudio-Info.plist	2024-11-01 19:32:10
++++ b/NullAudio-Info.plist	2026-09-02 15:39:59
+@@ -24,14 +24,14 @@
+-	<string>1</string>
++	<string>2</string>
+ 	<key>CFPlugInFactories</key>
+ 	<dict>
+-		<key>99A15A8B-DA3C-42C3-BD5D-D035A0C2377A</key>
++		<key>762D4B85-C35D-4D5C-9EA7-202953C99119</key>
+ 		<string>NullAudio_Create</string>
+ 	</dict>
+ 	<key>CFPlugInTypes</key>
+ 	<dict>
+ 		<key>443ABAB8-E7B3-491A-B985-BEB9187030DB</key>
+ 		<array>
+-			<string>99A15A8B-DA3C-42C3-BD5D-D035A0C2377A</string>
++			<string>762D4B85-C35D-4D5C-9EA7-202953C99119</string>
+ 		</array>
+ 	</dict>
+ </dict>
+diff -ruN --exclude=.git a/NullAudio.c b/NullAudio.c
+--- a/NullAudio.c	2024-11-01 19:58:23
++++ b/NullAudio.c	2026-09-02 15:39:59
+@@ -19,7 +19,11 @@
+ #include <mach/mach_time.h>
+ #include <pthread.h>
+ #include <stdint.h>
++#include <fcntl.h>
++#include <sys/mman.h>
++#include <sys/stat.h>
+ #include <sys/syslog.h>
++#include <unistd.h>
+ 
+ //==================================================================================================
+ #pragma mark -
+@@ -128,18 +132,18 @@
+ //	multiple devices were supported, this state would need to be encapsulated in one or more structs
+ //	so that each object's state can be tracked individually.
+ //	Note also that we share a single mutex across all objects to be thread safe for the same reason.
+-#define										kPlugIn_BundleID				"com.apple.audio.NullAudio"
++#define										kPlugIn_BundleID				"com.skeinlink.mac.AndroidMicrophone"
+ static pthread_mutex_t						gPlugIn_StateMutex				= PTHREAD_MUTEX_INITIALIZER;
+ static UInt32								gPlugIn_RefCount				= 0;
+ static AudioServerPlugInHostRef				gPlugIn_Host					= NULL;
+ static const AudioObjectPropertySelector	kPlugIn_CustomPropertyID		= 'PCst';
+ 
+-#define										kBox_UID						"NullAudioBox_UID"
++#define										kBox_UID						"SkeinLinkAndroidMicrophoneBox_UID"
+ static CFStringRef							gBox_Name						= NULL;
+ static Boolean								gBox_Acquired					= true;
+ 
+-#define										kDevice_UID						"NullAudioDevice_UID"
+-#define										kDevice_ModelUID				"NullAudioDevice_ModelUID"
++#define										kDevice_UID						"SkeinLinkAndroidMicrophone_UID"
++#define										kDevice_ModelUID				"SkeinLinkAndroidMicrophone_ModelUID"
+ static pthread_mutex_t						gDevice_IOMutex					= PTHREAD_MUTEX_INITIALIZER;
+ static Float64								gDevice_SampleRate				= 44100.0;
+ static UInt64								gDevice_IOIsRunning				= 0;
+@@ -149,6 +153,65 @@
+ static Float64								gDevice_AnchorSampleTime		= 0.0;
+ static UInt64								gDevice_AnchorHostTime			= 0;
+ 
++// Skein Link's app writes 48 kHz mono signed-16 PCM to this bounded shared ring. The HAL asks
++// for stereo float frames in its own clock domain, so the reader duplicates mono and advances
++// through the source at 48k / currentDeviceRate. Underflow is silence; a stale reader snaps back
++// to 50 ms behind the writer instead of accumulating unbounded latency.
++#define kSkeinLinkSharedAudioPath "/tmp/com.skeinlink.mac.microphone-ring-v1.bin"
++#define kSkeinLinkSharedHeaderSize 64
++#define kSkeinLinkSharedCapacity (48000 * 2 * 2)
++static int gSkeinLinkSharedFD = -1;
++static uint8_t* gSkeinLinkSharedMemory = NULL;
++static double gSkeinLinkReadFrame = -1.0;
++
++static bool SkeinLink_OpenSharedAudio(void)
++{
++	if(gSkeinLinkSharedMemory != NULL) return true;
++	gSkeinLinkSharedFD = open(kSkeinLinkSharedAudioPath, O_RDONLY);
++	if(gSkeinLinkSharedFD < 0) return false;
++	size_t mappingSize = kSkeinLinkSharedHeaderSize + kSkeinLinkSharedCapacity;
++	void* mapping = mmap(NULL, mappingSize, PROT_READ, MAP_SHARED, gSkeinLinkSharedFD, 0);
++	if(mapping == MAP_FAILED)
++	{
++		close(gSkeinLinkSharedFD);
++		gSkeinLinkSharedFD = -1;
++		return false;
++	}
++	gSkeinLinkSharedMemory = (uint8_t*)mapping;
++	return true;
++}
++
++static void SkeinLink_ReadSharedAudio(UInt32 frameCount, Float32* output)
++{
++	memset(output, 0, frameCount * 2 * sizeof(Float32));
++	if(!SkeinLink_OpenSharedAudio()) return;
++	uint32_t magic = *((volatile uint32_t*)(gSkeinLinkSharedMemory + 0));
++	uint32_t version = *((volatile uint32_t*)(gSkeinLinkSharedMemory + 4));
++	uint64_t writeByteIndex = *((volatile uint64_t*)(gSkeinLinkSharedMemory + 24));
++	if(magic != 0x534B4146 || version != 1) return;
++	const uint64_t capacityFrames = kSkeinLinkSharedCapacity / 2;
++	const uint64_t writeFrame = writeByteIndex / 2;
++	if(gSkeinLinkReadFrame < 0.0 ||
++	   gSkeinLinkReadFrame > (double)writeFrame ||
++	   (double)writeFrame - gSkeinLinkReadFrame > (double)capacityFrames - 4096.0)
++	{
++		gSkeinLinkReadFrame = writeFrame > 2400 ? (double)(writeFrame - 2400) : 0.0;
++	}
++	const double step = 48000.0 / gDevice_SampleRate;
++	const uint8_t* ring = gSkeinLinkSharedMemory + kSkeinLinkSharedHeaderSize;
++	for(UInt32 frame = 0; frame < frameCount; ++frame)
++	{
++		uint64_t sourceFrame = (uint64_t)gSkeinLinkReadFrame;
++		if(sourceFrame >= writeFrame) break;
++		uint64_t byteOffset = (sourceFrame % capacityFrames) * 2;
++		int16_t sample = (int16_t)((uint16_t)ring[byteOffset] | ((uint16_t)ring[byteOffset + 1] << 8));
++		Float32 value = (Float32)sample / 32768.0f;
++		output[frame * 2] = value;
++		output[frame * 2 + 1] = value;
++		gSkeinLinkReadFrame += step;
++	}
++}
++
+ static bool									gStream_Input_IsActive			= true;
+ static bool									gStream_Output_IsActive			= true;
+ 
+@@ -159,7 +222,7 @@
+ static bool									gMute_Input_Master_Value		= false;
+ static bool									gMute_Output_Master_Value		= false;
+ 
+-static const UInt32							kDataSource_NumberItems			= 4;
++static const UInt32							kDataSource_NumberItems			= 1;
+ #define										kDataSource_ItemNamePattern		"Data Source Item %d"
+ static UInt32								gDataSource_Input_Master_Value	= 0;
+ static UInt32								gDataSource_Output_Master_Value	= 0;
+@@ -4194,7 +4257,7 @@
+ 	if(inOperationID == kAudioServerPlugInIOOperationReadInput)
+ 	{
+ 		//	we are always dealing with a 2 channel 32 bit float buffer
+-		memset(ioMainBuffer, 0, inIOBufferFrameSize * 8);
++		SkeinLink_ReadSharedAudio(inIOBufferFrameSize, (Float32*)ioMainBuffer);
+ 	}
+ 
+ Done:
+diff -ruN --exclude=.git a/en.lproj/Localizable.strings b/en.lproj/Localizable.strings
+--- a/en.lproj/Localizable.strings	2024-11-01 19:58:23
++++ b/en.lproj/Localizable.strings	2026-09-02 15:39:59
+@@ -5,10 +5,10 @@
+ Localized strings displayed by the device.
+ */
+ 
+-DeviceName = "Null Audio Device";
+-InputStreamName = "Null Audio Input Stream";
+-OutputStreamName = "Null Audio Output Stream";
+-ManufacturerName = "Apple Inc.";
++DeviceName = "Skein Link Android Microphone";
++InputStreamName = "Skein Link Android Microphone Input";
++OutputStreamName = "Skein Link Android Microphone Monitor";
++ManufacturerName = "Skein Link";
+ MasterElementName = "Master";
+ LeftElementName = "Left";
+ RightElementName = "Right";

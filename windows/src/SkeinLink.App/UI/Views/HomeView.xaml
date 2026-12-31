@@ -1,0 +1,400 @@
+<UserControl
+    x:Class="SkeinLink.App.UI.Views.HomeView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:SkeinLink.App.UI.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Hidden">
+        <StackPanel x:Name="ContentStack" Spacing="0" Padding="22,10,22,88">
+
+            <Grid ColumnSpacing="10" Margin="0,2,0,18" MinHeight="82">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Button
+                    Style="{StaticResource MacSurfaceButtonStyle}"
+                    Click="DeviceCard_Click"
+                    CornerRadius="24"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Stretch"
+                    Padding="8,7"
+                    MinHeight="70">
+                    <Grid ColumnSpacing="14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border x:Name="PhoneBadge" Width="56" Height="56" CornerRadius="20">
+                            <controls:AndroidDeviceIcon x:Name="PhoneIcon" Width="22" Height="36" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="6">
+                            <TextBlock x:Name="DeviceNameText" Text="Android" FontSize="21" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                <Ellipse x:Name="StatusDot" Width="7" Height="7" VerticalAlignment="Center" />
+                                <TextBlock x:Name="StatusText" FontSize="11" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </StackPanel>
+                        <controls:SkeinIcon x:Name="DeviceChevron" Grid.Column="2" IconName="next" Width="12" Height="12" VerticalAlignment="Center" Margin="0,0,2,0" />
+                    </Grid>
+                </Button>
+                <StackPanel x:Name="BatteryGroup" Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Visibility="Collapsed">
+                    <controls:SkeinIcon x:Name="BatteryIcon" IconName="battery" Width="21" Height="12" VerticalAlignment="Center" />
+                    <TextBlock x:Name="BatteryText" FontSize="12" VerticalAlignment="Center" />
+                </StackPanel>
+                <Button
+                    x:Name="InfoButton"
+                    Grid.Column="1"
+                    Style="{StaticResource MacSurfaceButtonStyle}"
+                    Click="InfoButton_Click"
+                    CornerRadius="8"
+                    Width="28"
+                    Height="30"
+                    VerticalAlignment="Center">
+                    <controls:SkeinIcon x:Name="InfoIcon" IconName="info" Width="16" Height="16" />
+                </Button>
+            </Grid>
+
+
+            <Grid ColumnSpacing="10" Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button
+                    x:Name="SendTileButton"
+                    Style="{StaticResource MacSurfaceButtonStyle}"
+                    Click="SendTile_Click"
+                    CornerRadius="16"
+                    BorderThickness="1"
+                    MinHeight="108"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    HorizontalContentAlignment="Stretch"
+                    VerticalContentAlignment="Top"
+                    Padding="13,13,16,13">
+                    <StackPanel Spacing="0">
+                        <Grid Height="30" Margin="0,0,0,9">
+                            <controls:SkeinIcon x:Name="SendTileIcon" IconName="send" Width="29" Height="29" HorizontalAlignment="Left" />
+                            <controls:SkeinIcon x:Name="SendTileArrow" IconName="arrow" Width="15" Height="15" HorizontalAlignment="Right" />
+                        </Grid>
+                        <TextBlock x:Name="SendTileTitle" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" />
+                        <TextBlock x:Name="SendTileDetail" FontSize="10.5" Margin="0,6,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Button>
+                <Button
+                    x:Name="ScanTileButton"
+                    Grid.Column="1"
+                    Style="{StaticResource MacSurfaceButtonStyle}"
+                    Click="ScanTile_Click"
+                    CornerRadius="16"
+                    BorderThickness="1"
+                    MinHeight="108"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    HorizontalContentAlignment="Stretch"
+                    VerticalContentAlignment="Top"
+                    Padding="13,13,16,13">
+                    <StackPanel Spacing="0">
+                        <Grid Height="30" Margin="0,0,0,9">
+                            <controls:SkeinIcon x:Name="ScanTileIcon" IconName="scan" Width="28" Height="28" HorizontalAlignment="Left" />
+                            <controls:SkeinIcon x:Name="ScanTileArrow" IconName="arrow" Width="15" Height="15" HorizontalAlignment="Right" />
+                        </Grid>
+                        <TextBlock x:Name="ScanTileTitle" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" />
+                        <TextBlock x:Name="ScanTileDetail" FontSize="10.5" Margin="0,6,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+
+            <Grid Margin="2,0,2,9">
+                <TextBlock x:Name="ToolsHeader" FontSize="11.5" FontWeight="Medium" />
+                <TextBlock x:Name="ToolsHint" FontSize="10.5" HorizontalAlignment="Right" />
+            </Grid>
+
+
+            <Grid ColumnSpacing="9" Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Border x:Name="FocusSurface" CornerRadius="13" BorderThickness="1" MinHeight="47">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="1" />
+                            <ColumnDefinition Width="38" />
+                        </Grid.ColumnDefinitions>
+                        <Button
+                            Style="{StaticResource MacSurfaceButtonStyle}"
+                            Click="FocusToggle_Click"
+                            CornerRadius="12,0,0,12"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            HorizontalContentAlignment="Left"
+                            Padding="13,0">
+                            <StackPanel Orientation="Horizontal" Spacing="9">
+                                <controls:SkeinIcon x:Name="FocusIcon" IconName="moon" Width="24" Height="24" VerticalAlignment="Center" />
+                                <StackPanel Spacing="1" VerticalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <TextBlock x:Name="FocusTitle" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                        <TextBlock x:Name="FocusTimerText" FontSize="10.5" FontFamily="Consolas" VerticalAlignment="Center" Visibility="Collapsed" />
+                                    </StackPanel>
+                                    <TextBlock x:Name="FocusSubtitleText" FontSize="9.5" Visibility="Collapsed" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Button>
+                        <Rectangle x:Name="FocusDivider" Grid.Column="1" Width="1" VerticalAlignment="Stretch" Margin="0,8" />
+                        <Button
+                            Grid.Column="2"
+                            Style="{StaticResource MacSurfaceButtonStyle}"
+                            Click="FocusDuration_Click"
+                            CornerRadius="0,12,12,0"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch">
+                            <controls:SkeinIcon x:Name="FocusChevron" IconName="down" Width="12" Height="12" />
+                        </Button>
+                    </Grid>
+                </Border>
+
+                <Button
+                    x:Name="AllToolsButton"
+                    Grid.Column="1"
+                    Style="{StaticResource MacSurfaceButtonStyle}"
+                    Click="Tools_Click"
+                    CornerRadius="13"
+                    BorderThickness="1"
+                    MinHeight="47"
+                    Padding="14,0">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <controls:SkeinIcon x:Name="AllToolsIcon" IconName="grid" Width="21" Height="21" VerticalAlignment="Center" />
+                        <TextBlock x:Name="AllToolsTitle" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+
+            <Button
+                x:Name="SyncRowButton"
+                Style="{StaticResource MacSurfaceButtonStyle}"
+                Click="Sync_Click"
+                CornerRadius="13"
+                BorderThickness="1"
+                MinHeight="58"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Stretch"
+                Padding="14,12">
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="23" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <controls:SkeinIcon x:Name="SyncIcon" IconName="sync" Width="23" Height="23" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+                        <TextBlock x:Name="SyncTitle" FontSize="12.5" FontWeight="SemiBold" />
+                        <TextBlock x:Name="SyncDetail" FontSize="11" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <controls:SkeinIcon x:Name="SyncChevron" Grid.Column="2" IconName="next" Width="11" Height="11" VerticalAlignment="Center" />
+                </Grid>
+            </Button>
+
+
+            <Border
+                x:Name="DocScanCard"
+                CornerRadius="15"
+                BorderThickness="1"
+                Padding="12"
+                Margin="0,12,0,0"
+                Visibility="Collapsed">
+                <StackPanel Spacing="10">
+                    <Grid ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <controls:SkeinIcon x:Name="DocScanIcon" IconName="scan" Width="22" Height="22" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+                            <TextBlock x:Name="DocScanTitle" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap" />
+                            <TextBlock x:Name="DocScanSubtitle" FontSize="10" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <Button
+                            Grid.Column="2"
+                            Style="{StaticResource MacSurfaceButtonStyle}"
+                            Click="DocScanDismiss_Click"
+                            CornerRadius="9"
+                            Width="32"
+                            Height="32">
+                            <controls:SkeinIcon x:Name="DocScanCloseIcon" IconName="close" Width="13" Height="13" />
+                        </Button>
+                    </Grid>
+                    <TextBlock x:Name="DocScanHint" FontSize="11" TextWrapping="Wrap" Visibility="Collapsed" />
+                    <Border x:Name="DocScanProgressTrack" Height="3" CornerRadius="1.5" Visibility="Collapsed">
+                        <Border x:Name="DocScanProgressFill" Height="3" CornerRadius="1.5" HorizontalAlignment="Left" />
+                    </Border>
+                    <Grid x:Name="DocScanReadyActions" ColumnSpacing="8" Visibility="Collapsed">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Button
+                            x:Name="DocScanOpenPdfBtn"
+                            Style="{StaticResource MacPrimaryButtonStyle}"
+                            Click="DocScanOpenPdf_Click"
+                            Padding="12,0"
+                            MinHeight="34"
+                            CornerRadius="9">
+                            <TextBlock x:Name="DocScanOpenPdfText" FontSize="11.5" FontWeight="SemiBold" />
+                        </Button>
+                        <Button
+                            x:Name="DocScanRevealBtn"
+                            Grid.Column="1"
+                            Style="{StaticResource MacSurfaceButtonStyle}"
+                            Click="DocScanReveal_Click"
+                            Padding="12,0"
+                            MinHeight="34"
+                            CornerRadius="9">
+                            <TextBlock x:Name="DocScanRevealText" FontSize="11.5" />
+                        </Button>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+
+            <Border
+                x:Name="RemoteScanCard"
+                CornerRadius="15"
+                BorderThickness="1"
+                Padding="12"
+                Margin="0,12,0,0"
+                Visibility="Collapsed">
+                <StackPanel Spacing="10">
+                    <Grid ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <controls:SkeinIcon x:Name="RemoteScanIcon" IconName="barcode" Width="22" Height="22" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+                            <TextBlock x:Name="RemoteScanTitle" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap" />
+                            <TextBlock x:Name="RemoteScanDetail" FontSize="10" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <Button
+                            Grid.Column="2"
+                            Style="{StaticResource MacSurfaceButtonStyle}"
+                            Click="CancelRemoteScan_Click"
+                            CornerRadius="9"
+                            Width="32"
+                            Height="32">
+                            <controls:SkeinIcon x:Name="RemoteScanCancelIcon" IconName="close" Width="13" Height="13" />
+                        </Button>
+                    </Grid>
+                    <TextBlock x:Name="RemoteScanHint" FontSize="11" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+
+            <Grid
+                x:Name="MusicCard"
+                ColumnSpacing="4"
+                Margin="0,12,0,0"
+                MinHeight="44"
+                Visibility="Collapsed">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Button
+                    Style="{StaticResource MacSurfaceButtonStyle}"
+                    Click="MusicOpen_Click"
+                    CornerRadius="16"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Stretch"
+                    Padding="6,7">
+                    <Grid ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border x:Name="MusicArtBox" Width="34" Height="34" CornerRadius="9">
+                            <controls:SkeinIcon x:Name="MusicArtFallback" IconName="music" Width="17" Height="17" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                            <TextBlock x:Name="MusicTitleText" FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" MaxLines="1" />
+                            <TextBlock x:Name="MusicArtistText" FontSize="10" TextTrimming="CharacterEllipsis" MaxLines="1" />
+                        </StackPanel>
+                    </Grid>
+                </Button>
+                <Button x:Name="MusicPrevBtn" Grid.Column="1" Style="{StaticResource MacSurfaceButtonStyle}" Click="MusicPrev_Click" CornerRadius="14" Width="28" Height="28" VerticalAlignment="Center">
+                    <controls:SkeinIcon x:Name="MusicPrevIcon" IconName="prev" Width="18" Height="18" />
+                </Button>
+                <Button x:Name="MusicPlayBtn" Grid.Column="2" Style="{StaticResource MacSurfaceButtonStyle}" Click="MusicPlayPause_Click" CornerRadius="14" Width="28" Height="28" VerticalAlignment="Center">
+                    <controls:SkeinIcon x:Name="MusicPlayIcon" IconName="play-fill" Width="17" Height="17" />
+                </Button>
+                <Button x:Name="MusicNextBtn" Grid.Column="3" Style="{StaticResource MacSurfaceButtonStyle}" Click="MusicNext_Click" CornerRadius="14" Width="28" Height="28" VerticalAlignment="Center">
+                    <controls:SkeinIcon x:Name="MusicNextIcon" IconName="skip-next" Width="18" Height="18" />
+                </Button>
+                <Button x:Name="MusicSlidersBtn" Grid.Column="4" Style="{StaticResource MacSurfaceButtonStyle}" Click="MusicOpen_Click" CornerRadius="15" Width="30" Height="30" VerticalAlignment="Center">
+                    <controls:SkeinIcon x:Name="MusicSlidersIcon" IconName="sliders" Width="19" Height="19" />
+                </Button>
+                <Button x:Name="MusicDismissBtn" Grid.Column="5" Style="{StaticResource MacSurfaceButtonStyle}" Click="MusicDismiss_Click" CornerRadius="9" Width="30" Height="30" VerticalAlignment="Center">
+                    <controls:SkeinIcon x:Name="MusicDismissIcon" IconName="close" Width="16" Height="16" />
+                </Button>
+            </Grid>
+
+            <Border x:Name="HotspotHint" Visibility="Collapsed" CornerRadius="14" BorderThickness="1"
+                    Margin="0,12,0,0" Padding="12,10">
+                <Grid ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <controls:SkeinIcon x:Name="HotspotIcon" IconName="wifi" Width="17" Height="17" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                        <TextBlock x:Name="HotspotTitle" FontSize="12.5" FontWeight="SemiBold" />
+                        <TextBlock x:Name="HotspotDetail" FontSize="11" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <ProgressRing Grid.Column="2" x:Name="HotspotProgress" Width="22" Height="22" IsActive="False" />
+                    <Button Grid.Column="2" x:Name="HotspotAction" Style="{StaticResource MacSurfaceButtonStyle}"
+                            FontSize="11.5" CornerRadius="15" Padding="12,6" Click="Hotspot_Click" />
+                    <Button Grid.Column="3" x:Name="HotspotDismiss" Style="{StaticResource MacSurfaceButtonStyle}"
+                            Width="26" Height="26" CornerRadius="13" VerticalAlignment="Center" Click="DismissHotspot_Click">
+                        <controls:SkeinIcon x:Name="HotspotDismissIcon" IconName="close" Width="14" Height="14" />
+                    </Button>
+                </Grid>
+            </Border>
+            <Button
+                x:Name="UpdateBannerBtn"
+                Visibility="Collapsed"
+                Margin="0,12,0,0"
+                Style="{StaticResource MacSurfaceButtonStyle}"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Stretch"
+                CornerRadius="15"
+                Padding="12,10"
+                Click="UpdateBanner_Click">
+                <Grid ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <controls:SkeinIcon x:Name="UpdateBannerIcon" IconName="download" Width="18" Height="18" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                        <TextBlock x:Name="UpdateBannerTitle" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap" />
+                        <TextBlock x:Name="UpdateBannerDetail" FontSize="10.5" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <controls:SkeinIcon x:Name="UpdateBannerChevron" Grid.Column="2" IconName="next" Width="11" Height="11" VerticalAlignment="Center" />
+                </Grid>
+            </Button>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

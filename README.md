@@ -1,12 +1,13 @@
 <h1 align="center">Skein Link</h1>
 
 <p align="center">
-  <strong>Android ↔ Mac</strong><br>
+  <strong>Android ↔ macOS / Windows</strong><br>
   <a href="#русский">Русский</a> · <a href="#english">English</a>
 </p>
 
 <p align="center">
   <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-6B3FC7?style=for-the-badge&amp;logo=kotlin&amp;logoColor=white">
+  <img alt="C#" src="https://img.shields.io/badge/C%23-512BD4?style=for-the-badge&amp;logo=dotnet&amp;logoColor=white">
   <img alt="Swift" src="https://img.shields.io/badge/Swift-AD411F?style=for-the-badge&amp;logo=swift&amp;logoColor=white">
   <a href="https://boosty.to/skein_link/donate"><img alt="Поддержать проект" src="https://img.shields.io/badge/%D0%9F%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82-C4263E?style=for-the-badge"></a>
 </p>
@@ -15,37 +16,52 @@
 
 ## Русский
 
-Skein Link связывает Android и Mac. Скопировали ссылку на телефоне – вставьте её на Mac. Нужен файл с компьютера – отправьте его на телефон прямо из Skein Link.
+Skein Link связывает телефон на Android с Mac или ПК на Windows. Скопируйте ссылку на телефоне и вставьте её на компьютере. Или откройте фотографии с телефона на большом экране и сохраните нужные.
 
 [📦 Установка](#как-начать) · [🌐 Свой сервер](#как-связать-устройства-через-интернет)
 
 ### Что можно делать
 
-- **Буфер обмена.** Копируйте текст и картинки на одном устройстве и вставляйте их на другом.
-- **Файлы и фото.** Отправляйте файлы в обе стороны, держите одну папку на обоих устройствах и смотрите фотографии и файлы с телефона на Mac.
-- **Уведомления.** Читайте уведомления с телефона на Mac и отвечайте прямо из них, если в уведомлении есть кнопка ответа.
-- **Экран и управление.** Смотрите экран телефона на Mac или экран Mac на телефоне. Можно управлять Android с Mac, а телефон использовать как пульт для Mac.
-- **Календарь, контакты и сообщения.** Синхронизируйте календарь и смотрите контакты и сообщения с телефона на Mac.
-- **Коды и утилиты.** Получайте одноразовые коды из SMS на Mac, ищите телефон звуком или фонариком, разблокируйте Mac и переключайтесь между несколькими Mac.
+**На macOS и Windows**
 
-### Приватность и связь
-
-Устройства связываются напрямую в одной сети Wi-Fi, по USB-кабелю или через Bluetooth. Данные шифруются между устройствами, в приложении нет аналитики и сторонних серверов. Связь через интернет работает опционально – только через ваш собственный relay.
+- Копируйте текст и изображения между телефоном и компьютером.
+- Отправляйте файлы в обе стороны и просматривайте фотографии с телефона.
+- Читайте уведомления, открывайте контакты и переписку, получайте одноразовые коды из SMS.
+- Выведите экран телефона на компьютер и управляйте Android мышью и клавиатурой.
+- Если телефон потерялся рядом, включите на нём звуковой сигнал или фонарик.
 
 ### Как начать
 
-1. Откройте [страницу релизов](https://github.com/Freed3310/skein-link-releases/releases) и скачайте APK и DMG из одного релиза.
-2. **На Mac** откройте `Skein-Link-macOS.dmg`, перетащите Skein Link в «Программы» и запустите его оттуда. Подойдёт Mac на Intel или Apple Silicon с macOS 13 или новее.
-3. **На Android** откройте `Skein-Link-Android.apk`. Если телефон попросит разрешить установку из браузера или файлового менеджера, подтвердите её для того приложения, в котором открыли APK. Нужен Android 12L или новее.
-4. Подключите Mac и телефон к одному Wi‑Fi. Откройте QR-код в Skein Link на Mac и отсканируйте его через Skein Link на Android. Сравните коды на двух экранах. Если они совпадают, подтвердите подключение на обоих устройствах.
+На [странице релизов](https://github.com/Freed3310/skein-link-releases/releases) выберите одну версию и скачайте два файла. Для телефона нужен APK, для компьютера выберите установщик под свою систему.
 
-> DMG подписан сертификатом Apple Development. Если при первом запуске Mac покажет предупреждение, посмотрите, что оно означает. [Справка Apple](https://support.apple.com/ru-ru/102445)
+| Устройство | Файл | Как установить |
+| --- | --- | --- |
+| Android 12L и новее | `Skein-Link-Android.apk` | Откройте APK на телефоне. Если Android запросит разрешение на установку, выдайте его приложению, из которого открыли файл. |
+| Windows 10 (сборка 18362 и новее) или Windows 11, x64 | `Skein-Link-Windows-x64.exe` | Запустите установщик и следуйте подсказкам. |
+| macOS 13 и новее, Intel или Apple Silicon | `Skein-Link-macOS.dmg` | Откройте DMG, перетащите Skein Link в «Программы» и запустите оттуда. |
 
-После первой привязки по Wi-Fi устройства также работают по USB-кабелю, Bluetooth или через свой relay. Если какая-то функция не срабатывает, проверьте доступы в **Настройки → Разрешения** на Mac или Android. Приложения сами проверяют выход новых версий; вручную это можно сделать в **Настройки → О приложении → Проверить обновления**.
+> Установщик Windows без цифровой подписи. Версия для Mac подписана сертификатом Apple Development. macOS может заблокировать первый запуск [Справка Apple](https://support.apple.com/ru-ru/102445).
+
+Если на компьютере нет подходящего Visual C++ x64, отметьте его загрузку в мастере установки Windows. Откроется установщик Microsoft. Можно заранее [скачать пакет вручную](https://aka.ms/vc14/vc_redist.x64.exe).
+
+Для настройки через ADB скачайте [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools). Распакуйте папку `platform-tools` в домашний каталог или задайте полный путь к `adb` или `adb.exe` в переменной окружения `SKEINLINK_ADB` и перезапустите приложение.
+
+### Как подключить телефон
+
+1. Подключите телефон и компьютер к одной сети Wi-Fi. Откройте Skein Link на обоих устройствах.
+2. Покажите QR-код на компьютере и отсканируйте его в Skein Link на телефоне.
+3. Сравните коды на двух экранах. Если они совпадают, подтвердите подключение на обоих устройствах.
+4. Скопируйте текст на телефоне и вставьте его на компьютере, чтобы проверить связь.
+
+### Приватность и связь
+
+По общей сети Wi-Fi или USB устройства обмениваются данными напрямую. Когда устройства рядом, Bluetooth позволяет передавать текст и уведомления. Для файлов и трансляции экрана одного Bluetooth недостаточно.
+
+Данные шифруются между устройствами. Google ML Kit передаёт Google показатели работы и использования. [Подробнее](PRIVACY.md). Для связи через интернет можно настроить свой relay. При работе через мобильную сеть оператор может взимать плату за трафик.
 
 ### Как связать устройства через интернет
 
-Допустим, Mac остался дома на Wi‑Fi, а телефон у вас с собой и подключён к мобильной сети. Тут пригодится relay – небольшая программа на вашем сервере. Mac и телефон подключаются к ней через интернет. Она пересылает зашифрованные данные, пока оба устройства онлайн.
+Если компьютер остался дома, а телефон подключён к мобильной сети, устройства могут связаться через ваш сервер. Для этого на сервер нужно установить relay. Он пересылает зашифрованные данные, пока оба устройства онлайн.
 
 <a name="relay-setup-ru"></a>
 
@@ -58,14 +74,34 @@ Skein Link связывает Android и Mac. Скопировали ссылк�
 
 #### Добавьте сервер в Skein Link
 
-1. Пока Mac и телефон подключены друг к другу, откройте **Настройки → Устройства и подключение** на Mac или **Настройки → Подключение** на Android.
+1. Пока телефон и компьютер на связи, откройте **Настройки → Устройства и подключение** на Windows или macOS или **Настройки → Подключение** на Android.
 2. Убедитесь, что включён переключатель **При отсутствии общего Wi-Fi синхронизироваться через мобильный интернет** – под ним появится поле **Свой relay**.
 3. Впишите имя сервера и порт, например `relay.example.com:58000`. Нажмите **Проверить**, потом **Сохранить**. Skein Link сам отправит адрес на второе устройство.
-4. Убедитесь, что адрес появился на обоих устройствах. Отключите USB-кабель между Mac и телефоном, подключите их к разным сетям и попробуйте отправить небольшой файл.
+4. Убедитесь, что адрес появился на обоих устройствах. Отключите USB-кабель между компьютером и телефоном, подключите их к разным сетям и попробуйте отправить небольшой файл.
 
 Если **Проверить** выдаёт ошибку, посмотрите, указывает ли имя на нужный IP, открыт ли порт 58000 и действует ли сертификат. Имя сервера в сертификате и в приложении должно совпадать.
 
 Чтобы временно отключить relay, выключите синхронизацию через мобильный интернет. Чтобы удалить адрес, сотрите его в поле **Свой relay** и нажмите **Сохранить**, пока устройства ещё на связи.
+
+### Лицензия
+
+Код Skein Link для Android, macOS и Windows, а также код relay распространяются по [GNU Affero General Public License версии 3](LICENSE) (`AGPL-3.0-only`). Для сторонних компонентов действуют их собственные лицензии.
+
+Для отдельных компонентов Google и Microsoft действует [дополнительное разрешение по §7](EXCEPTION.txt). [Уведомления](NOTICE) и [лицензии зависимостей](licenses/) также доступны в разделе «О приложении».
+
+[SBOM в формате CycloneDX 1.6](SBOM.cdx.json) перечисляет зависимости каждой платформы, включая транзитивные. Внешние компоненты помечены в описании. Для проверки скачанных сборок используйте `SHA256SUMS` из того же релиза.
+
+[Как предложить изменение](CONTRIBUTING.md)
+
+### Сборка из исходников
+
+Сохраните структуру репозитория. Все сборки используют тексты лицензий из корня.
+
+- Android и relay. Использованы Android SDK 37, Gradle 9.7.1, JDK 25 для Gradle и JDK 17 для relay. В `android` выполните `./gradlew :app:assembleRelease :cloud-relay:distZip`. Для подписи APK задайте путь к своему файлу свойств (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`) в `SKEINLINK_KEYSTORE_PROPERTIES`.
+- macOS (Xcode 27.0, XcodeGen 2.46.0). В `macos` выполните `xcodegen generate`, откройте проект в Xcode и выберите свою команду для подписи.
+- Windows x64. Установите .NET SDK 8.0.428, средства сборки Visual C++, Windows SDK и Inno Setup 6.7.3. В PowerShell из `windows` выполните `./installer/Build-Installer.ps1 -Version 0.2.0 -OutputName Skein-Link-Windows-x64`.
+
+[Безопасность](SECURITY.md) · [Название и логотип](TRADEMARK.md)
 
 ### Поддержка
 
@@ -75,7 +111,7 @@ Skein Link связывает Android и Mac. Скопировали ссылк�
 
 ## English
 
-Skein Link connects your Android phone and Mac. Copy a link on your phone and paste it on your Mac. Need a file from your Mac? Send it to your phone right from Skein Link.
+Skein Link connects your Android phone to a Mac or Windows PC. Copy a link on your phone and paste it on your computer. Or browse your phone’s photos on a bigger screen and save the ones you want.
 
 [📦 Installation](#get-started) · [🌐 Your own server](#connect-over-the-internet)
 
@@ -83,31 +119,46 @@ Skein Link connects your Android phone and Mac. Copy a link on your phone and pa
 
 ### What you can do
 
-- **Clipboard.** Copy text and pictures on one device and paste them on the other.
-- **Files and photos.** Send files both ways, keep a folder in sync, and browse your phone’s photos and files on your Mac.
-- **Notifications.** Read Android notifications on your Mac and reply from them when a reply button is available.
-- **Screen sharing and controls.** Show your phone’s screen on your Mac or your Mac’s screen on your phone. Control Android from your Mac, or use your phone as a Mac remote.
-- **Calendar, contacts, and messages.** Sync your calendar and see your phone’s contacts and messages on your Mac.
-- **Codes and extras.** Get one-time SMS codes on your Mac, ring or flash your phone to find it, unlock your Mac, and switch between multiple Macs.
+**On both macOS and Windows**
 
-### Privacy and connections
-
-Your devices talk directly over shared Wi-Fi, a USB cable, or Bluetooth. Data is encrypted between your devices, and the apps include no analytics or third-party servers. Internet syncing is optional and runs only through your own relay.
+- Copy text and images between your phone and computer.
+- Send files in either direction and browse photos on your phone.
+- Read notifications, view contacts and conversations, and receive one-time SMS codes.
+- Mirror your phone’s screen on your computer and control Android with your mouse and keyboard.
+- Find a nearby phone by making it ring or turning on its flashlight.
 
 ### Get started
 
-1. Open the [releases page](https://github.com/Freed3310/skein-link-releases/releases) and download the APK and DMG from the same release.
-2. **On your Mac**, open `Skein-Link-macOS.dmg`, drag Skein Link to Applications, and open it from there. It runs on Intel and Apple Silicon Macs with macOS 13 or later.
-3. **On Android**, open `Skein-Link-Android.apk`. If your phone asks for permission to install from your browser or file manager, allow it for the app you opened the APK with. You’ll need Android 12L or later.
-4. Connect your Mac and phone to the same Wi‑Fi. Open the QR code in Skein Link on your Mac and scan it with Skein Link on Android. Compare the codes on the two screens. If they match, confirm on both devices.
+Choose a version on the [releases page](https://github.com/Freed3310/skein-link-releases/releases) and download two files from that release. Get the APK for your phone and the installer for your computer.
 
-> The DMG is signed with an Apple Development certificate. If your Mac shows an alert the first time you open the app, look up what it means. [Apple Support](https://support.apple.com/en-us/102445)
+| Device | File | Installation |
+| --- | --- | --- |
+| Android 12L or later | `Skein-Link-Android.apk` | Open the APK on your phone. If prompted, allow the app you opened it from to install apps. |
+| Windows 10 (build 18362 or later) or Windows 11, x64 | `Skein-Link-Windows-x64.exe` | Run the installer and follow the prompts. |
+| macOS 13 or later, Intel or Apple Silicon | `Skein-Link-macOS.dmg` | Open the DMG, drag Skein Link to Applications, and launch it from there. |
 
-After initial pairing over Wi-Fi, your devices can also connect over a USB cable, Bluetooth, or your own relay. If a feature doesn’t work as expected, check permissions in **Settings → Permissions** on Mac or Android. The apps check for new releases automatically, or you can check manually in **Settings → About → Check for updates**.
+> The Windows installer is unsigned. The Mac app is signed with an Apple Development certificate and is not notarized. macOS may block the first launch. [Apple Support](https://support.apple.com/en-us/102445)
+
+If a suitable Visual C++ x64 runtime is missing, select its download in Windows setup. Microsoft’s installer will open. You can also [download it manually](https://aka.ms/vc14/vc_redist.x64.exe) in advance.
+
+For ADB setup, download [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools). Extract the `platform-tools` folder into your home directory or set `SKEINLINK_ADB` to the absolute path of `adb` or `adb.exe` and restart the app.
+
+### Pair your phone
+
+1. Connect your phone and computer to the same Wi-Fi network. Open Skein Link on both devices.
+2. Display the QR code on your computer and scan it in Skein Link on your phone.
+3. Compare the codes on both screens. If they match, confirm on both devices.
+4. To check the connection, copy some text on your phone and paste it on your computer.
+
+### Privacy and connections
+
+Your devices communicate directly over a shared Wi-Fi network or USB. When the devices are nearby, Bluetooth can carry text and notifications. Files and screen sharing require more than Bluetooth alone.
+
+Data is encrypted between devices. Google ML Kit sends performance and usage metrics to Google. [Privacy details](PRIVACY.md). You can set up your own relay to connect over the internet. Mobile data charges may apply.
 
 ### Connect over the internet
 
-Say your Mac is at home on Wi‑Fi, and you’re out with your phone on mobile data. A relay is a small program you can run on your own server. Both devices connect to it over the internet. It passes encrypted data between them while they’re both online.
+If your computer is at home and your phone is on mobile data, you can connect them through your own server. Install the relay on the server to forward encrypted data while both devices are online.
 
 <a name="relay-setup-en"></a>
 
@@ -120,14 +171,34 @@ Say your Mac is at home on Wi‑Fi, and you’re out with your phone on mobile d
 
 #### Add the server in Skein Link
 
-1. While your Mac and phone are connected, open **Settings → Devices and connection** on your Mac or **Settings → Connection** on Android.
+1. While your computer and phone are connected, open **Settings → Devices and connection** on Windows or macOS or **Settings → Connection** on Android.
 2. Make sure **Sync over mobile internet when no shared Wi-Fi is available** is turned on. **Own relay** will appear below the switch.
 3. Enter your server’s name and port, such as `relay.example.com:58000`. Click **Check**, then **Save**. Skein Link sends the address to the other device for you.
-4. Check that the address appears on both devices. Unplug any USB cable between your Mac and phone, put them on different networks, and try sending a small file.
+4. Check that the address appears on both devices. Unplug any USB cable between your computer and phone, put them on different networks, and try sending a small file.
 
 If **Check** shows an error, make sure the name points to the right IP, port 58000 is open, and the certificate is still valid. The server name in your certificate and in the app must match.
 
 To pause the relay, turn off syncing over mobile internet. To remove the address, clear **Own relay** and click **Save** while the devices are still connected.
+
+### License
+
+The Skein Link code for Android, macOS, Windows, and the relay is licensed under the [GNU Affero General Public License, version 3](LICENSE) (`AGPL-3.0-only`). Third-party components retain their own licenses.
+
+An [additional permission under section 7](EXCEPTION.txt) covers selected Google and Microsoft components. [Notices](NOTICE) and [dependency licenses](licenses/) are also available under About.
+
+The [CycloneDX 1.6 SBOM](SBOM.cdx.json) lists dependencies by platform, including transitive dependencies. Descriptions identify external prerequisites. Verify downloads against `SHA256SUMS` from the same release.
+
+[Contributing](CONTRIBUTING.md)
+
+### Building from source
+
+Keep the repository layout intact. All packages use the license texts at the root.
+
+- Android and relay. Tested with Android SDK 37, Gradle 9.7.1, JDK 25 for Gradle and JDK 17 for the relay. In `android`, run `./gradlew :app:assembleRelease :cloud-relay:distZip`. To sign the APK, set `SKEINLINK_KEYSTORE_PROPERTIES` to your signing properties file (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`).
+- macOS (Xcode 27.0, XcodeGen 2.46.0). In `macos`, run `xcodegen generate`, open the project in Xcode and select your signing team.
+- Windows x64. Install the .NET SDK 8.0.428, Visual C++ build tools, Windows SDK and Inno Setup 6.7.3. In PowerShell from `windows`, run `./installer/Build-Installer.ps1 -Version 0.2.0 -OutputName Skein-Link-Windows-x64`.
+
+[Security](SECURITY.md) · [Name and logo](TRADEMARK.md)
 
 ### Support
 

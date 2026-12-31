@@ -1,0 +1,25 @@
+Additional permission under GNU AGPL version 3 section 7
+
+For the parts of Skein Link for which the copyright holders grant this
+permission, you may link or combine those parts with the following
+components and convey the resulting work:
+
+* Android barcode and document scanning: Google ML Kit, the Google Play
+  services base, basement, tasks, ML Kit barcode scanning and document
+  scanner libraries, and Google ODML image support.
+* Windows application and call companion: Microsoft Windows App SDK,
+  Windows SDK for .NET projections and WinRT runtime, WebView2 SDK and
+  the Microsoft Visual C++ runtime.
+
+This permission covers the versions identified in the dependency notices
+and compatible updates of the same components. It does not extend to other
+proprietary dependencies. You must still comply with the GNU AGPL version
+3 for Skein Link, including its modifications and the source of the code
+that interfaces with these components. You need not supply the separate
+proprietary components' own source under the AGPL solely because of this
+combination.
+
+No rights in third-party software are granted by this permission. Its
+own license and distribution conditions continue to apply. This permission
+does not impose those conditions on Skein Link code. It may be removed
+as provided in section 7. It does not apply to the relay or macOS app.

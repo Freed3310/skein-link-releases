@@ -1,0 +1,7 @@
+"NSLocalNetworkUsageDescription" = "Skein Link ищет связанный Android в локальной сети, чтобы синхронизировать буфер обмена, файлы и уведомления.";
+"NSBluetoothAlwaysUsageDescription" = "Skein Link использует Bluetooth, чтобы оставаться на связи с Android, когда он не в той же сети Wi-Fi.";
+"NSCalendarsUsageDescription" = "Skein Link показывает календари с этого Mac на связанном Android, если включена синхронизация календаря.";
+"NSCalendarsFullAccessUsageDescription" = "Skein Link читает календари этого Mac, чтобы показать их на связанном Android, если включена синхронизация календаря.";
+"NSRemindersUsageDescription" = "Skein Link показывает напоминания с этого Mac на связанном Android, если включена синхронизация напоминаний.";
+"NSRemindersFullAccessUsageDescription" = "Skein Link читает напоминания этого Mac, чтобы показать их на связанном Android, если включена синхронизация напоминаний.";
+"NSPhotoLibraryAddUsageDescription" = "Skein Link добавляет фото и видео со связанного Android в системную медиатеку «Фото», когда она выбрана местом назначения.";

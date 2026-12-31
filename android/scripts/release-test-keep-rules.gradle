@@ -1,0 +1,56 @@
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
+
+gradle.projectsEvaluated {
+    def app = gradle.rootProject.project(':app')
+    def dependencyClasses = { String name ->
+        app.configurations.getByName(name).incoming.artifactView {
+            attributes { attribute(Attribute.of('artifactType', String), 'android-classes-jar') }
+        }.files
+    }
+    app.tasks.register('generateReleaseTestKeepRules') {
+        dependsOn ':app:compileReleaseTestAndroidTestKotlin', ':app:compileReleaseTestAndroidTestJavaWithJavac'
+        dependsOn dependencyClasses('releaseTestRuntimeClasspath'), dependencyClasses('releaseTestAndroidTestRuntimeClasspath')
+        doLast {
+            def scratch = new File(app.layout.buildDirectory.get().asFile, 'release-test-references')
+            scratch.mkdirs()
+            def classJar = { String variant ->
+                def archive = new File(scratch, variant + '.jar')
+                new ZipOutputStream(new FileOutputStream(archive)).withCloseable { zip ->
+                    ["intermediates/built_in_kotlinc/$variant/compile${variant.capitalize()}Kotlin/classes",
+                     "intermediates/javac/$variant/compile${variant.capitalize()}JavaWithJavac/classes"].each { path ->
+                        def directory = new File(app.layout.buildDirectory.get().asFile, path)
+                        app.fileTree(directory).matching { include '**/*.class' }.files.sort().each { file ->
+                            zip.putNextEntry(new ZipEntry(directory.toPath().relativize(file.toPath()).toString()))
+                            zip.write(file.bytes)
+                            zip.closeEntry()
+                        }
+                    }
+                }
+                archive
+            }
+            def dependencies = { String name ->
+                dependencyClasses(name).files
+            }
+            def targets = dependencies('releaseTestRuntimeClasspath')
+            def sources = dependencies('releaseTestAndroidTestRuntimeClasspath') - targets
+            def r8Class = app.plugins.getPlugin('com.android.application').class.classLoader
+                .loadClass('com.android.tools.r8.tracereferences.TraceReferences')
+            def args = ['--keep-rules']
+            app.extensions.getByName('androidComponents').sdkComponents.bootClasspath.get().each { args += ['--lib', it.asFile.absolutePath] }
+            (sources + classJar('releaseTestAndroidTest')).each { args += ['--source', it.absolutePath] }
+            def resourceClasses = new File(app.layout.buildDirectory.get().asFile,
+                'intermediates/compile_and_runtime_r_class_jar/releaseTest/processReleaseTestResources/R.jar')
+            (targets + classJar('releaseTest') + resourceClasses).each { args += ['--target', it.absolutePath] }
+            def generated = new File(scratch, 'traced.keep')
+            args += ['--map-diagnostics:MissingDefinitionsDiagnostic', 'error', 'warning', '--output', generated.absolutePath]
+            def command = [new File(System.getProperty('java.home'), 'bin/java').absolutePath,
+                           '-cp', new File(r8Class.protectionDomain.codeSource.location.toURI()).absolutePath,
+                           'com.android.tools.r8.tracereferences.TraceReferences'] + args
+            def exitCode = new ProcessBuilder(command.collect { it.toString() }).inheritIO().start().waitFor()
+            if (exitCode != 0) throw new GradleException("TraceReferences failed: $exitCode")
+            def header = app.file('release-test-rules.pro').readLines().takeWhile { it.startsWith('#') }.join('\n')
+            app.file('release-test-rules.pro').text = header + '\n' + generated.text.replace('-keep ', '-keep,allowaccessmodification ')
+        }
+    }
+}

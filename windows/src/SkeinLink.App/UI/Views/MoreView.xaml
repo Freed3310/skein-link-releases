@@ -1,0 +1,14 @@
+<UserControl
+    x:Class="SkeinLink.App.UI.Views.MoreView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Hidden">
+        <StackPanel x:Name="ContentStack" Spacing="15" Padding="22,24,22,88">
+            <TextBlock x:Name="HeaderTitle" FontSize="23" FontWeight="SemiBold" />
+            <TextBlock x:Name="HeaderSubtitle" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,6" />
+            <Border x:Name="GroupCard" CornerRadius="14" BorderThickness="1">
+                <StackPanel x:Name="RowsPanel" />
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

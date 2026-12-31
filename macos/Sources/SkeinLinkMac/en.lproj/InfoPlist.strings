@@ -1,0 +1,7 @@
+"NSLocalNetworkUsageDescription" = "Skein Link discovers your paired Android on the local network to sync the clipboard, files, and notifications.";
+"NSBluetoothAlwaysUsageDescription" = "Skein Link uses Bluetooth to stay connected to your Android when it isn't on the same Wi-Fi network.";
+"NSCalendarsUsageDescription" = "Skein Link mirrors calendars from this Mac to your paired Android when you enable calendar sync.";
+"NSCalendarsFullAccessUsageDescription" = "Skein Link reads calendars from this Mac to mirror them locally on your paired Android when you enable calendar sync.";
+"NSRemindersUsageDescription" = "Skein Link mirrors reminders from this Mac to your paired Android when you enable reminder sync.";
+"NSRemindersFullAccessUsageDescription" = "Skein Link reads reminders from this Mac to mirror them locally on your paired Android when you enable reminder sync.";
+"NSPhotoLibraryAddUsageDescription" = "Skein Link adds photos and videos from your paired Android to the System Photo Library when you select Photos as the import destination.";

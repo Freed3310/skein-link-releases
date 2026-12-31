@@ -1,0 +1,126 @@
+<Window x:Class="SkeinLink.App.UI.Mirror.MirrorWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:c="using:SkeinLink.App.UI.Controls" Title="Skein Link">
+ <Grid x:Name="RootGrid">
+  <Grid.Resources>
+   <Style x:Key="MirrorButton" TargetType="Button">
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="CornerRadius" Value="10"/>
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Template">
+     <Setter.Value>
+      <ControlTemplate TargetType="Button">
+       <Grid x:Name="Surface" CornerRadius="{TemplateBinding CornerRadius}" Background="{TemplateBinding Background}">
+        <VisualStateManager.VisualStateGroups>
+         <VisualStateGroup x:Name="CommonStates">
+          <VisualStateGroup.Transitions>
+           <VisualTransition To="Pressed" GeneratedDuration="0:0:0.08"/>
+           <VisualTransition GeneratedDuration="0:0:0.24">
+            <VisualTransition.GeneratedEasingFunction><ExponentialEase Exponent="4" EasingMode="EaseOut"/></VisualTransition.GeneratedEasingFunction>
+           </VisualTransition>
+          </VisualStateGroup.Transitions>
+          <VisualState x:Name="Normal"/>
+          <VisualState x:Name="PointerOver"><Storyboard><DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="0.08" Duration="0"/></Storyboard></VisualState>
+          <VisualState x:Name="Pressed"><Storyboard><DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="0.12" Duration="0"/></Storyboard></VisualState>
+          <VisualState x:Name="Disabled"><VisualState.Setters><Setter Target="Surface.Opacity" Value="0.42"/></VisualState.Setters></VisualState>
+         </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+        <Border BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="{TemplateBinding CornerRadius}"/>
+        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Padding="{TemplateBinding Padding}"
+          Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" FontSize="{TemplateBinding FontSize}" FontWeight="{TemplateBinding FontWeight}"/>
+        <Border x:Name="Hover" Background="{TemplateBinding Foreground}" Opacity="0" IsHitTestVisible="False" CornerRadius="{TemplateBinding CornerRadius}"/>
+       </Grid>
+      </ControlTemplate>
+     </Setter.Value>
+    </Setter>
+   </Style>
+  </Grid.Resources>
+  <Border x:Name="GlowStartLayer"/><Border x:Name="GlowEndLayer"/>
+  <Grid x:Name="Page" RowDefinitions="32,Auto,1,*">
+   <Grid x:Name="TitleDragRegion" Background="Transparent">
+    <TextBlock x:Name="Caption" FontSize="12" FontWeight="SemiBold" Margin="16,0,145,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+   </Grid>
+   <StackPanel Grid.Row="1" Margin="28,22,28,14" Spacing="12">
+    <Grid>
+     <TextBlock x:Name="Heading" Margin="4,0" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center"/>
+     <Button x:Name="Info" Style="{StaticResource MirrorButton}" Width="34" Height="34" HorizontalAlignment="Right" Click="Quality_Click"/>
+    </Grid>
+    <TextBlock x:Name="Choose" Margin="4,0" FontSize="11"/>
+    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+     <Button x:Name="Android" Height="44" CornerRadius="13" Style="{StaticResource MirrorButton}" Click="Android_Click"/>
+     <Button x:Name="Pc" Grid.Column="1" Height="44" CornerRadius="13" Style="{StaticResource MirrorButton}" Click="Pc_Click"/>
+    </Grid>
+    <Button x:Name="Setup" Height="32" Padding="12,0" HorizontalAlignment="Left" Style="{StaticResource MirrorButton}" Click="Setup_Click"/>
+   </StackPanel>
+   <Border x:Name="Divider" Grid.Row="2"/>
+   <Grid x:Name="Body" Grid.Row="3" SizeChanged="LayoutChanged">
+    <StackPanel x:Name="Empty" Spacing="14" VerticalAlignment="Center" HorizontalAlignment="Center">
+     <c:SkeinIcon x:Name="EmptyIcon" IconName="mirror-off" Width="42" Height="42" HorizontalAlignment="Center"/>
+     <TextBlock x:Name="EmptyLabel" FontSize="12"/>
+    </StackPanel>
+    <Grid x:Name="Stage" HorizontalAlignment="Center" VerticalAlignment="Top">
+     <Border x:Name="Glass" CornerRadius="20" BorderThickness="1"/>
+     <StackPanel x:Name="Placeholder" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10" Margin="16">
+      <c:SkeinIcon x:Name="DisplayIcon" IconName="screen" Width="36" Height="36" HorizontalAlignment="Center"/>
+      <TextBlock x:Name="Hint" FontSize="12" TextAlignment="Center" TextWrapping="Wrap"/>
+     </StackPanel>
+     <Border x:Name="Viewport" CornerRadius="14" Margin="6" Background="Transparent" AllowDrop="True"
+       PointerPressed="Press" PointerMoved="Move" PointerReleased="Release" PointerCaptureLost="Lost"
+       PointerWheelChanged="Wheel" DragOver="Over" DragLeave="Leave" Drop="Drop">
+      <Canvas IsHitTestVisible="False">
+      <Image x:Name="Picture" Stretch="Fill" RenderTransformOrigin="0.5,0.5" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
+       <Image.RenderTransform><RotateTransform x:Name="Rotation"/></Image.RenderTransform>
+      </Image>
+      </Canvas>
+     </Border>
+     <Rectangle x:Name="DropOutline" RadiusX="20" RadiusY="20" StrokeThickness="3" StrokeDashArray="3,3" Visibility="Collapsed" IsHitTestVisible="False"/>
+    </Grid>
+    <StackPanel x:Name="Toolbar" Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="28,12">
+     <Button x:Name="ControlButton" Style="{StaticResource MirrorButton}" Click="Control_Click"/>
+     <Button x:Name="Unlock" Style="{StaticResource MirrorButton}" Click="Unlock_Click"/>
+     <Button x:Name="Rotate" Style="{StaticResource MirrorButton}" Click="Rotate_Click"/>
+     <Button x:Name="Photo" Style="{StaticResource MirrorButton}" Click="Photo_Click"/>
+     <Button x:Name="Full" Style="{StaticResource MirrorButton}" Click="Full_Click"/>
+    </StackPanel>
+    <StackPanel x:Name="Playback" VerticalAlignment="Bottom" HorizontalAlignment="Center" Spacing="12" SizeChanged="LayoutChanged">
+     <StackPanel x:Name="Navigation" Spacing="12" Orientation="Horizontal" HorizontalAlignment="Center">
+      <Button x:Name="Back" Style="{StaticResource MirrorButton}" Click="Nav_Click" Tag="global_back"/>
+      <Button x:Name="Home" Style="{StaticResource MirrorButton}" Click="Nav_Click" Tag="global_home"/>
+      <Button x:Name="Recent" Style="{StaticResource MirrorButton}" Click="Nav_Click" Tag="global_recents"/>
+     </StackPanel>
+     <StackPanel x:Name="Status" Spacing="6" HorizontalAlignment="Center" Margin="10,0">
+      <TextBlock x:Name="StateTitle" TextAlignment="Center" TextWrapping="Wrap" FontSize="19" FontWeight="SemiBold"/>
+      <TextBlock x:Name="Detail" TextAlignment="Center" TextWrapping="Wrap" FontSize="11"/>
+      <Button x:Name="Saved" Background="Transparent" BorderBrush="Transparent" Padding="10,8" HorizontalAlignment="Center" FontSize="11" Style="{StaticResource MirrorButton}" Click="Saved_Click">
+       <TextBlock x:Name="SavedLabel" TextWrapping="Wrap" TextAlignment="Center" FontSize="11"/>
+      </Button>
+     </StackPanel>
+     <Button x:Name="Start" Style="{StaticResource MacPrimaryButtonStyle}" Width="200" Height="42" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center" Click="Start_Click"/>
+     <Button x:Name="Stop" Style="{StaticResource MirrorButton}" Padding="18,9" HorizontalAlignment="Center" Click="Stop_Click"/>
+    </StackPanel>
+   </Grid>
+  </Grid>
+  <Grid x:Name="Overlay" Visibility="Collapsed" Background="#50000000" Tapped="DismissSetup">
+   <Border x:Name="Panel" Width="540" Padding="20" CornerRadius="22" VerticalAlignment="Bottom" Margin="10" BorderThickness="1" Tapped="PanelTapped">
+    <StackPanel Spacing="15">
+     <Grid><TextBlock x:Name="PanelTitle" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/>
+      <Button x:Name="ClosePanel" HorizontalAlignment="Right" Style="{StaticResource MirrorButton}" Click="CloseSetup"/></Grid>
+     <TextBlock x:Name="Instructions" FontSize="12" TextWrapping="Wrap"/>
+     <Button x:Name="Configure" Style="{StaticResource MacPrimaryButtonStyle}" Height="42" Width="200" FontSize="12" Click="Configure_Click"/>
+     <Button x:Name="Wifi" Style="{StaticResource MirrorButton}" Padding="12,7" HorizontalAlignment="Left" Click="Wifi_Click"/>
+     <TextBlock x:Name="PairNote" FontSize="11" TextWrapping="Wrap" Visibility="Collapsed"/>
+     <Grid x:Name="Pair" ColumnDefinitions="*,*,Auto" ColumnSpacing="8" Visibility="Collapsed">
+      <TextBox x:Name="Endpoint" FontSize="12" TextChanged="ValidatePair"/>
+      <PasswordBox x:Name="Code" Grid.Column="1" FontSize="12" MaxLength="6" PasswordChanged="ValidatePair"/>
+      <Button x:Name="PairButton" Grid.Column="2" Height="36" VerticalAlignment="Bottom" Style="{StaticResource MacPrimaryButtonStyle}" FontSize="12" IsEnabled="False" Click="Configure_Click"/>
+     </Grid>
+     <TextBlock x:Name="SetupState" Visibility="Collapsed" FontSize="12" TextWrapping="Wrap"/>
+     <TextBlock x:Name="SetupNote" FontSize="11" TextWrapping="Wrap"/>
+    </StackPanel>
+   </Border>
+  </Grid>
+ </Grid>
+</Window>

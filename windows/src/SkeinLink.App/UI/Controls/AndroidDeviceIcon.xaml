@@ -1,0 +1,15 @@
+<UserControl
+    x:Class="SkeinLink.App.UI.Controls.AndroidDeviceIcon"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    IsHitTestVisible="False">
+    <Grid>
+        <Path x:Name="Screen" Stretch="Fill"
+              Data="M5,0 H17 C20,0 22,2 22,5 V31 C22,34 20,36 17,36 H5 C2,36 0,34 0,31 V5 C0,2 2,0 5,0 Z"/>
+        <Path x:Name="Outline" Stretch="Fill"
+              Data="F0 M5,0 H17 C20,0 22,2 22,5 V31 C22,34 20,36 17,36 H5 C2,36 0,34 0,31 V5 C0,2 2,0 5,0 Z
+                    M5,2 H17 C19,2 20,3 20,5 V31 C20,33 19,34 17,34 H5 C3,34 2,33 2,31 V5 C2,3 3,2 5,2 Z
+                    M9,4 H13 C14.33,4 14.33,6 13,6 H9 C7.67,6 7.67,4 9,4 Z
+                    M8,30 H14 C15.33,30 15.33,32 14,32 H8 C6.67,32 6.67,30 8,30 Z"/>
+    </Grid>
+</UserControl>

@@ -1,0 +1,41 @@
+Skein Link 0.2.0
+Copyright (c) 2026 Skein Link contributors
+
+Skein Link is free software under the GNU Affero General Public License,
+version 3 only. See LICENSE. The additional permission in EXCEPTION.txt
+covers specified Android and Windows dependencies. There is no warranty
+to the extent permitted by law.
+
+Source and build scripts
+https://github.com/Freed3310/skein-link-releases
+For the corresponding source, select the matching release and download
+Skein-Link-Source-0.2.0.zip alongside the binary.
+https://github.com/Freed3310/skein-link-releases/releases
+
+Third-party components retain their own licenses. The source tree groups
+their notices under licenses/. Each application carries the relevant texts
+in Settings > About > Licenses. The relay includes them under licenses/.
+
+Android
+AndroidX, Kotlin, KotlinX, CameraX (including libyuv), Google libraries,
+Okio, Jakarta Inject, Checker Framework, Kyant Backdrop and Shapes, and the
+Ionicons battery icon are listed in the Android notices. ML Kit and Google
+Play services are subject to separate Google terms. See Google-Terms.txt.
+
+macOS
+PhoneNumberKit 5.0.8, MIT, copyright 2018 Roy Marmelstein and 2026
+Bruno Guidolim and contributors. Phone number data is converted from
+Google libphonenumber XML to JSON, copyright 2009 The Libphonenumber
+Authors, Apache License 2.0. The virtual microphone modifies Apple's
+NullAudio sample, copyright 2024 Apple Inc., under the MIT license.
+
+Windows
+Includes .NET, Windows App SDK, Windows SDK components, WebView2 SDK,
+Bouncy Castle, NAudio, QRCoder, SharpGen, Vortice and Ionicons artwork.
+The installer uses Inno Setup. VB-CABLE is optional donationware by
+VB-Audio. Contributions are welcome at https://www.vb-cable.com/.
+Microsoft Visual C++ Redistributable is obtained separately from Microsoft.
+
+Relay
+The distribution includes Kotlin standard library 2.4.0 and JetBrains
+annotations 13.0 under the Apache License 2.0. A JRE is not included.

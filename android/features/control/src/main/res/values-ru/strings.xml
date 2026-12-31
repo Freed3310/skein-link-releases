@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mac_control_input_source">Раскладка</string>
+    <string name="mac_control_title">Управление %1$s</string>
+    <string name="mac_control_trackpad_hint">Проведите пальцем для курсора · двумя – для прокрутки</string>
+    <string name="mac_control_trackpad">Трекпад</string>
+    <string name="mac_control_keyboard">Клавиатура</string>
+    <string name="mac_control_keyboard_hint">Введите текст на %1$s…</string>
+    <string name="mac_control_shortcuts">Сочетания клавиш</string>
+    <string name="mac_control_gestures">Жесты %1$s</string>
+    <string name="mac_control_mission_control">Mission Control</string>
+    <string name="mac_control_app_expose">Окна приложения</string>
+    <string name="mac_control_previous_space">Предыдущий стол</string>
+    <string name="mac_control_next_space">Следующий стол</string>
+    <string name="mac_control_show_desktop">Показать рабочий стол</string>
+    <string name="win_control_task_view">Представление задач</string>
+    <string name="win_control_switch_apps">Переключить окно</string>
+    <string name="mac_control_accessibility_required">Разрешите Skein Link доступ в «Системные настройки → Конфиденциальность и безопасность → Универсальный доступ» на Mac.</string>
+    <string name="mac_control_checking_access">Проверяем доступ к универсальному доступу на %1$s…</string>
+    <string name="win_control_checking_access">Проверяем доступ к управлению на %1$s…</string>
+    <string name="win_control_disabled">Включите удалённое управление в настройках Skein Link на %1$s.</string>
+    <string name="win_control_uc_active">Сейчас мышь и клавиатура %1$s управляют Android.</string>
+    <string name="mac_control_retry_access">Проверить снова</string>
+    <string name="accessibility_service_label">Skein Link</string>
+    <string name="accessibility_service_description">Позволяет связанному компьютеру управлять Android во время трансляции экрана. Также замечает копирование в фоне – без этого не работает синхронизация буфера.</string>
+    <string name="clipboard_sync_tile_label">Синхронизировать буфер</string>
+
+    <string name="accessibility_access_title">Специальные возможности</string>
+    <string name="accessibility_access_description">Разрешает жесты, ввод текста и навигацию со связанного %1$s во время трансляции экрана.</string>
+    <string name="accessibility_access_optional_note">Без этого доступа трансляция продолжит работать, но управлять Android с %1$s не получится.</string>
+    <string name="accessibility_access_open_settings">Перейти в настройки</string>
+    <string name="accessibility_access_dismiss">Не сейчас</string>
+    <string name="accessibility_alert_title">Нет доступа к специальным возможностям</string>
+    <string name="accessibility_alert_subtitle">Фоновая синхронизация буфера и удалённое управление с %1$s недоступны</string>
+    <string name="mac_control_left_button">Левая</string>
+    <string name="mac_control_right_button">Правая</string>
+    <string name="mac_control_keyboard_clear">Очистить</string>
+    <string name="mac_control_back">Назад</string>
+    <string name="mac_control_disconnected">Подключитесь к %1$s, чтобы использовать пульт.</string>
+    <string name="mac_control_pointer_hint">Ведите пальцем, чтобы двигать указку по слайду</string>
+    <string name="mac_control_system">Экран и медиа</string>
+    <string name="mac_control_brightness_down">Яркость −</string>
+    <string name="mac_control_brightness_up">Яркость +</string>
+    <string name="mac_control_volume_down">Громкость −</string>
+    <string name="mac_control_volume_up">Громкость +</string>
+    <string name="mac_control_previous_track">Предыдущий</string>
+    <string name="mac_control_play_pause">Пуск / пауза</string>
+    <string name="mac_control_next_track">Следующий</string>
+    <string name="mac_control_lock">Заблокировать %1$s</string>
+    <string name="mac_control_unlock">Разблокировать %1$s</string>
+    <string name="mac_control_presentation">Презентация</string>
+    <string name="mac_control_presentation_mode">Режим презентации</string>
+    <string name="mac_control_previous_slide">Предыдущий слайд</string>
+    <string name="mac_control_next_slide">Следующий слайд</string>
+    <string name="mac_control_pointer">Указка</string>
+    <string name="mac_control_unlock_disabled">Сначала включите Mac Unlock в настройках Skein Link на Mac.</string>
+    <string name="mac_control_unlock_password_missing">Сначала сохраните пароль Mac в настройках Skein Link.</string>
+    <string name="mac_control_system_event_failed">%1$s не смог выполнить системную команду.</string>
+    <string name="mac_control_motion_title">Движением Android</string>
+    <string name="mac_control_motion_hint">Направьте верхний торец Android к %1$s, как пульт. Поворачивайте его влево, вправо, вверх и вниз.
+Если изменили хват, выключите «Указку» и включите снова.</string>
+    <string name="mac_control_motion_unavailable">Датчик движения недоступен. Используйте трекпад.</string>
+    <string name="mac_control_motion_sensitivity">Чувствительность</string>
+</resources>

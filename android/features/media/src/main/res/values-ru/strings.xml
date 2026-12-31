@@ -1,0 +1,9 @@
+<resources>
+    <string name="media_device_notification_channel">Микрофон</string>
+    <string name="media_device_notification_title">Микрофон Android активен</string>
+    <string name="media_device_notification_body">Передача на %1$s</string>
+    <string name="media_device_stop">Остановить</string>
+    <string name="media_permission_channel">Разрешения камеры и микрофона</string>
+    <string name="media_permission_title">%1$s запросил микрофон</string>
+    <string name="media_permission_body_microphone">Чтобы %1$s слышал микрофон Android, откройте приложение и выдайте разрешение «Микрофон».</string>
+</resources>

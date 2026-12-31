@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notification_listener_service_name">Уведомления Skein Link</string>
+    <string name="notifications_back">Назад</string>
+    <string name="notifications_title">Уведомления</string>
+    <string name="notifications_access_granted">Доступ к уведомлениям выдан.</string>
+    <string name="notifications_access_required">Выдайте доступ к уведомлениям, прежде чем включать показ на %1$s.</string>
+    <string name="notifications_open_access_settings">Открыть настройки доступа</string>
+    <string name="notifications_mirroring_enabled">Показывать уведомления на %1$s</string>
+    <string name="notifications_apps_title">Разрешённые приложения</string>
+    <string name="notifications_live_only_explanation">Показывайте на %1$s уведомления, которые приходят на Android</string>
+</resources>

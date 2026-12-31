@@ -1,0 +1,14 @@
+.idea/
+.DS_Store
+*.jks
+*.pfx
+*.p12
+*.pem
+*.key
+.env
+.env.*
+
+/.release-work/
+/dist/
+/macos/Vendor/ADB/
+/windows/Vendor/ADB/

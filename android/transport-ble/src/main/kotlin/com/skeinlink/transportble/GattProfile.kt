@@ -1,0 +1,15 @@
+package com.skeinlink.transportble
+
+import java.util.UUID
+
+object GattProfile {
+    val SERVICE_UUID: UUID = UUID.fromString("7e9a1000-6c65-696e-6c69-6e6b00000001")
+
+    val CONTROL_CHARACTERISTIC_UUID: UUID = UUID.fromString("7e9a1000-6c65-696e-6c69-6e6b00000002")
+
+    val CLIPBOARD_CHARACTERISTIC_UUID: UUID = UUID.fromString("7e9a1000-6c65-696e-6c69-6e6b00000003")
+
+    val NOTIFY_PUSH_CHARACTERISTIC_UUID: UUID = UUID.fromString("7e9a1000-6c65-696e-6c69-6e6b00000004")
+
+    val CLIENT_CHARACTERISTIC_CONFIG_UUID: UUID = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb")
+}

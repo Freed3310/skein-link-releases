@@ -1,0 +1,12 @@
+Google ML Kit and Google Play services
+Barcode scanning, including the bundled models and libbarhopper, and the
+document scanner use Google components under their own terms.
+https://developers.google.com/ml-kit/terms
+https://developers.google.com/terms
+https://developer.android.com/studio/terms
+https://developers.google.com/android/guides/opensource
+
+Image processing takes place on the device. ML Kit may contact Google for
+updates and sends performance and usage metrics to Google. See PRIVACY.md
+in the source repository. The open source notices supplied with these
+components are included separately.

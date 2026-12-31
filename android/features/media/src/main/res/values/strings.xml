@@ -1,0 +1,9 @@
+<resources>
+    <string name="media_device_notification_channel">Microphone</string>
+    <string name="media_device_notification_title">Android microphone is live</string>
+    <string name="media_device_notification_body">Streaming to %1$s</string>
+    <string name="media_device_stop">Stop</string>
+    <string name="media_permission_channel">Microphone permissions</string>
+    <string name="media_permission_title">Your %1$s asked for the microphone</string>
+    <string name="media_permission_body_microphone">Open the app and grant the Microphone permission so %1$s can hear this Android.</string>
+</resources>

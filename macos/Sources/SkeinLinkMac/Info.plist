@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Skein Link</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon.icns</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Skein Link</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>13.0</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Skein Link uses Bluetooth to stay connected to your Android when it isn't on the same Wi-Fi network.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_skeinlink._tcp</string>
+	</array>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Skein Link reads calendars from this Mac to mirror them locally on your paired Android when you enable calendar sync.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Skein Link mirrors calendars from this Mac to your paired Android when you enable calendar sync.</string>
+	<key>NSHumanReadableCopyright</key>
+	<string></string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Skein Link discovers your paired Android on the local network to sync the clipboard, files, and notifications.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Skein Link reads the current Wi-Fi network name only when you choose Share Wi-Fi, so it can create a QR code for your Android.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Skein Link adds photos and videos received from your paired Android to the System Photo Library when you select Photos as the import destination.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>Skein Link reads reminders from this Mac to mirror them locally on your paired Android when you enable reminder sync.</string>
+	<key>NSRemindersUsageDescription</key>
+	<string>Skein Link mirrors reminders from this Mac to your paired Android when you enable reminder sync.</string>
+</dict>
+</plist>

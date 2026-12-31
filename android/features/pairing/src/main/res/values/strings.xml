@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pairing_scan_back">Back</string>
+    <string name="pairing_scan_title">Scan QR code</string>
+    <string name="pairing_scan_instruction_title">Point your camera at the QR code</string>
+    <string name="pairing_scan_instruction_body">Open Skein Link on your Mac or PC and show the pairing QR code</string>
+    <string name="pairing_camera_permission_rationale">Camera access is needed to scan the pairing QR code</string>
+    <string name="pairing_camera_permission_grant">Grant camera access</string>
+    <string name="pairing_scan_flash">Toggle flash</string>
+
+    <string name="pairing_connecting">Connecting to %1$s…</string>
+    <string name="pairing_cancel">Cancel</string>
+
+    <string name="pairing_failed_invalid_qr">Invalid QR code</string>
+    <string name="pairing_failed_unsupported_version">This computer needs a newer version of Skein Link to pair</string>
+    <string name="pairing_failed_expired_qr">This QR code expired – show a fresh one on your computer</string>
+    <string name="pairing_failed_fingerprint_mismatch">Fingerprint mismatch – someone may be intercepting the connection</string>
+    <string name="pairing_failed_connection">Could not connect</string>
+    <string name="pairing_retry">Try again</string>
+
+    <string name="pairing_confirm_body">Compare this code with the one shown on %1$s</string>
+    <string name="pairing_confirm_warning">If the codes don\'t match, someone else may be trying to intercept the connection – don\'t confirm</string>
+    <string name="pairing_confirm_match">Codes match</string>
+    <string name="pairing_confirm_mismatch">Doesn\'t match</string>
+
+    <string name="pairing_success_title">Paired with %1$s</string>
+    <string name="pairing_success_body">Clipboard sync is on. You can turn it off anytime from Settings.</string>
+    <string name="pairing_success_done">Continue</string>
+</resources>

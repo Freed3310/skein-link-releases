@@ -1,0 +1,42 @@
+<resources>
+    <string name="mirror_quality_title">Streaming quality</string>
+    <string name="mirror_quality_close">Got it</string>
+    <string name="mirror_internet_quality_notice">Image quality depends on your internet connection and adjusts automatically.</string>
+    <string name="mirror_remote_setup_title">Start from %1$s without confirmation</string>
+    <string name="mirror_remote_setup_body">For the first-time setup, open Developer options in Android settings and enable USB debugging or Wireless debugging. Connect your Android to your %1$s, allow the connection on Android, then click “Set up start” on your %1$s.
+
+Once setup is complete, debugging can be turned off. Keep Skein Link accessibility enabled to start streaming from your %1$s.</string>
+    <string name="mirror_title">Screen streaming</string>
+    <string name="mirror_preview_placeholder">Live preview appears here</string>
+    <string name="mirror_idle_title">Ready to stream to %1$s</string>
+    <string name="mirror_connecting_title">Connecting to %1$s</string>
+    <string name="mirror_streaming_title">Streaming to %1$s</string>
+    <string name="mirror_connected_lan">Connected · %1$s</string>
+    <string name="mirror_connected_to">Connected to %1$s · %2$s</string>
+    <string name="mirror_lan_required">Screen streaming needs Wi-Fi or a cable</string>
+    <string name="mirror_broadcasting">Broadcasting screen</string>
+    <string name="mirror_start">Start streaming</string>
+    <string name="mirror_stop">Stop streaming</string>
+    <string name="mirror_back">Back</string>
+    <string name="mirror_error">Could not start streaming: %1$s</string>
+    <string name="mirror_background_restricted">Android restricts Skein Link from running in the background. Allow background activity in the app settings and try again.</string>
+    <string name="mirror_projection_service_unavailable">Android did not allow streaming to start. Open Skein Link on Android and try again.</string>
+    <string name="mirror_notification_channel">Screen streaming</string>
+    <string name="mirror_notification_title">Screen streaming is active</string>
+    <string name="mirror_notification_body">Broadcasting to %1$s</string>
+    <string name="mirror_choose_source">Choose what you want to stream:</string>
+    <string name="mirror_source_android">Stream Android screen</string>
+    <string name="mirror_source_mac">Stream %1$s screen</string>
+    <string name="mirror_select_source">Select a screen above to begin</string>
+    <string name="mac_mirror_waiting_preview">Waiting for the %1$s screen</string>
+    <string name="mirror_fullscreen">Full screen</string>
+    <string name="mirror_screenshot">Save screenshot</string>
+    <string name="mirror_screenshot_saved">Screenshot saved</string>
+    <string name="mirror_screenshot_failed">Could not save screenshot</string>
+    <string name="mirror_remote_control">Remote</string>
+    <string name="mac_mirror_request">Request streaming from %1$s</string>
+    <string name="mac_mirror_request_pending">Waiting for %1$s</string>
+    <string name="mac_mirror_notification_channel">Computer screen streaming</string>
+    <string name="mac_mirror_notification_title">Viewing the %1$s screen</string>
+    <string name="mac_mirror_notification_body">Receiving a screen stream from %1$s</string>
+</resources>
